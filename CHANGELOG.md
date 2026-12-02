@@ -34,6 +34,7 @@ The IDs stay. A path reflects any rename as well.
 - DFC:0000008 scRNA: `Interspersed_Repeat;Pseudogene;RNA;scRNA` to `Interspersed_Repeat;Multicopy_RNA_Gene;scRNA`
 - DFC:0000009 snRNA: `Interspersed_Repeat;Pseudogene;RNA;snRNA` to `Interspersed_Repeat;Multicopy_RNA_Gene;snRNA`
 - DFC:0000010 tRNA: `Interspersed_Repeat;Pseudogene;RNA;tRNA` to `Interspersed_Repeat;Multicopy_RNA_Gene;tRNA`
+- DFC:0000270 Penelope-like_Elements: `Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements` to `Class_I_Retrotransposition;Penelope-like_Elements`
 - DFC:0000116 Ambal: `Class_I_Retrotransposition;LINE;Group-I;Ambal` to `Class_I_Retrotransposition;LINE;Ambal`
 - DFC:0000117 CRE: `Class_I_Retrotransposition;LINE;Group-I;CRE` to `Class_I_Retrotransposition;LINE;CRE`
 - DFC:0000120 Odin: `Class_I_Retrotransposition;LINE;Group-I;Odin` to `Class_I_Retrotransposition;LINE;Odin`
@@ -110,13 +111,13 @@ Each merged term is retired with `replaced_by`, and its families follow.
 - DFC:0000005 Pseudogene into DFC:0000300 Multicopy_RNA_Gene (0 Dfam 4.0 families)
 - DFC:0000006 RNA into DFC:0000300 Multicopy_RNA_Gene (17 Dfam 4.0 families)
 - DFC:0000122 Genie into DFC:0000117 CRE (6 Dfam 4.0 families)
+- DFC:0000272 Chlamys into DFC:0000275 Naiad (1,753 Dfam 4.0 families)
 - DFC:0000024 Academ-2 into DFC:0000025 AcademH (497 Dfam 4.0 families)
 - DFC:0000118 CRE-1 into DFC:0000117 CRE (0 Dfam 4.0 families)
 - DFC:0000119 CRE-2 into DFC:0000117 CRE (0 Dfam 4.0 families)
 - DFC:0000125 DRE into DFC:0000128 Tx1 (47 Dfam 4.0 families)
 - DFC:0000129 Zorro into DFC:0000127 L1 (54 Dfam 4.0 families)
 - DFC:0000268 TRIM into DFC:0000251 Long_Terminal_Repeat_Element (4 Dfam 4.0 families)
-- DFC:0000272 Chlamys into DFC:0000275 Naiad (1,753 Dfam 4.0 families)
 - DFC:0000157 ORTE into DFC:0000156 RTE-like (237 Dfam 4.0 families)
 - DFC:0000160 RTE into DFC:0000156 RTE-like (22,804 Dfam 4.0 families)
 - DFC:0000144 Zenon into DFC:0000143 CR1 (14,368 Dfam 4.0 families)

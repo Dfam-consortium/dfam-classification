@@ -268,7 +268,7 @@ DFC:0000266	Lenti	DFC:0000261					true	false	LTR	ERV-Lenti	active			1.0.0
 DFC:0000267	Spumaretrovirinae	DFC:0000257					true	false	LTR	ERV-Foamy	active			1.0.0			
 DFC:0000268	TRIM	DFC:0000251	A placeholder for not-yet-classified non-autonomous LTR elements with short internal sequences.				true	false	LTR	TRIM	obsolete	DFC:0000251		1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;TRIM	
 DFC:0000269	Ty1-Copia	DFC:0000251					true	false	LTR	Copia	active			1.0.0			
-DFC:0000270	Penelope-like_Elements	DFC:0000250					true	false	PLE		active			1.0.0			
+DFC:0000270	Penelope-like_Elements	DFC:0000113					true	false	PLE		active			1.0.0			
 DFC:0000271	Athena	DFC:0000270					true	false	PLE	Athena	active			1.0.0			
 DFC:0000272	Chlamys	DFC:0000270					true	false	PLE	Chlamys	obsolete	DFC:0000275		1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Penelope-like_Elements;Chlamys	
 DFC:0000273	Coprina	DFC:0000270					true	false	PLE	Coprina	active			1.0.0			
