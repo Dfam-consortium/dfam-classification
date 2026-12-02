@@ -5,7 +5,6 @@ Each term has a permanent identifier such as `DFC:0000123`. The full path
 from the root and the RepeatMasker type/subtype remain the labels people
 see. `docs/design.md` explains the reasoning behind the layout.
 
-The repository is https://github.com/Dfam-consortium/dfam-classification.
 Releases, with the built files attached, are on its releases page.
 The explorer at https://dfam-consortium.github.io/dfam-classification/
 shows each release and the current draft as a browsable tree, and the
