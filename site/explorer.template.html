@@ -234,7 +234,6 @@ const PRIMARY = ['new', 'moved', 'renamed', 'label', 'text'];  // which one colo
 const fmt = n => (n || 0).toLocaleString('en-US');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const short = p => p.replace('Interspersed_Repeat;Transposable_Element;', '…;');
-const LINE = 'Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE';
 const VERSIONS = DATA.versions, VER = new Map(VERSIONS.map(v => [v.key, v]));
 const vname = v => v.kind === 'release' ? v.version : v.key.endsWith('-unreleased') ? `${v.version} + unreleased changes` : `${v.version} draft`;
 document.getElementById('repo').href = DATA.repo;
@@ -394,7 +393,7 @@ function switchTo(vKey, bKey) {
   document.getElementById('stepper').hidden = !state.delta;
   document.getElementById('f-hint').innerHTML = 'Select a card to move into it. Keys: <kbd>←</kbd> parent, <kbd>→</kbd> first child, <kbd>↑</kbd> <kbd>↓</kbd> siblings' +
     (state.delta ? ', <kbd>N</kbd> / <kbd>B</kbd> next / back change.' : '.');
-  const n = (keep && (byId.get(keep) || byKey.get('ghost:' + keep))) || byPath.get(LINE) || ROOT;
+  const n = (keep && (byId.get(keep) || byKey.get('ghost:' + keep))) || ROOT;  // a term from the address or the previous version, else the top
   select(n, { instant: true, center: true });
 }
 verSel.onchange = () => { cmpOptions(verSel.value); switchTo(verSel.value, cmpSel.value); };

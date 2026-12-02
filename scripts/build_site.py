@@ -142,7 +142,6 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html.replace("/*__DATA__*/null", js))
-    open(os.path.join(args.out, ".nojekyll"), "w").close()
     for v in versions:
         print(f"{v['key']:<20} {v['kind']:<8} {v['ref']:<10} {v['commit']} {v['date']}  {len(v['terms'])} terms")
 
