@@ -26,7 +26,7 @@ DFC:0000024	Academ-2	DFC:0000022	Second described family of Academ DNA transposo
 DFC:0000025	AcademH	DFC:0000022	Family of Academ transposons described in rust fungi.				true	false	DNA	AcademH	active			1.0.0			
 DFC:0000026	CMCT	DFC:0000021	A group of DNA transposons with characteristic CACTA…TAGTG termini.				false	false			active			1.0.0			
 DFC:0000027	CMC	DFC:0000026	CACTA (EnSpm), Mirage, Chapaev group with related DNA transposons.				true	false	DNA	CMC	active			1.0.0			
-DFC:0000028	Chapaev_group	DFC:0000027	Superfamily including  Chapaev and Chapaev-3 elements.				false	false			active			1.0.0			
+DFC:0000028	Chapaev-group	DFC:0000027	Superfamily including  Chapaev and Chapaev-3 elements.				false	false			active			1.0.0			
 DFC:0000029	Chapaev	DFC:0000028	So-far animal-specific elements with a specific DDE transposase.				true	false	DNA	CMC-Chapaev	active			1.0.0			
 DFC:0000030	Chapaev-3	DFC:0000028	So-far animal-specific elements with a specific DDE transposase.				true	false	DNA	CMC-Chapaev-3	active			1.0.0			
 DFC:0000031	EnSpm	DFC:0000027					true	false	DNA	CMC-EnSpm	active			1.0.0			
@@ -56,7 +56,7 @@ DFC:0000054	ISL2EU	DFC:0000307					true	false	DNA	PIF-ISL2EU	active			1.0.0
 DFC:0000055	Spy	DFC:0000307					true	false	DNA	PIF-Spy	active			1.0.0			
 DFC:0000056	P_Element	DFC:0000021					true	false	DNA	P	active			1.0.0			
 DFC:0000057	Fungi-specific_Branch	DFC:0000056					true	false	DNA	P-Fungi	active			1.0.0			
-DFC:0000058	PiggyBac_Group	DFC:0000021					false	false			active			1.0.0			
+DFC:0000058	PiggyBac-group	DFC:0000021					false	false			active			1.0.0			
 DFC:0000059	PiggyBac	DFC:0000058					true	false	DNA	PiggyBac	active			1.0.0			
 DFC:0000060	PiggyBac-A	DFC:0000058					true	false	DNA	PiggyBac-A	active			1.0.0			
 DFC:0000061	PiggyBac-X	DFC:0000058					true	false	DNA	PiggyBac-X	active			1.0.0			
@@ -121,7 +121,7 @@ DFC:0000119	CRE-2	DFC:0000117					true	false	LINE	CRE-2	obsolete	DFC:0000117		1.
 DFC:0000120	Odin	DFC:0000114					true	false	LINE	Odin	active			1.0.0			
 DFC:0000121	Group-II	DFC:0000114	The bulk of the LINE elements.				false	false			obsolete		DFC:0000114	1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II	
 DFC:0000122	Genie	DFC:0000121					true	false	LINE	Genie	obsolete	DFC:0000117		1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Genie	
-DFC:0000123	Group-1	DFC:0000114	Containing the sister classes of Proto-1, L1-like, R2-like, and R4-like LINE elements.				false	false			active			1.0.0			2.0.0: Membership revised: keeps L1 and R2-like (L1-like dissolves, Tx1 moves up); R4-like members and Proto-1 leave.
+DFC:0000123	Group-1	DFC:0000114	Containing the sister classes of Proto-1, L1-like, R2-like, and R4-like LINE elements.				false	false			active			1.0.0			2.0.0: Membership revised: keeps L1 and R2-group (was R2-like; L1-like dissolves, Tx1 moves up); R4-like members and Proto-1 leave.
 DFC:0000124	L1-like	DFC:0000123	Containing the sister classes of DRE, L1, Tx1, and Zorro LINE elements.				false	false			obsolete		DFC:0000123	1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like	
 DFC:0000125	DRE	DFC:0000124					true	false	LINE	L1-DRE	obsolete	DFC:0000128		1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;DRE	
 DFC:0000126	L1-group	DFC:0000124	Containing the closely related L1 and Tx1 LINE elements.				false	false			obsolete		DFC:0000123	1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;L1-group	
@@ -129,7 +129,7 @@ DFC:0000127	L1	DFC:0000123	A large group of LINE elements with mammalian LINE-1 
 DFC:0000128	Tx1	DFC:0000123					true	false	LINE	L1-Tx1	active			1.0.0			
 DFC:0000129	Zorro	DFC:0000124					true	false	LINE	L1-Zorro	obsolete	DFC:0000127		1.0.0	2.0.0	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-II;Group-1;L1-like;Zorro	
 DFC:0000130	Proto-1	DFC:0000114					true	false	LINE	Proto1	active			1.0.0			
-DFC:0000131	R2-like	DFC:0000123	Containing the sister clades of R2, Hero and NeSL LINEs.				false	false			active			1.0.0			
+DFC:0000131	R2-group	DFC:0000123	Containing the sister clades of R2, Hero and NeSL LINEs.				false	false			active			1.0.0			
 DFC:0000132	Hero	DFC:0000114					true	false	LINE	Hero	active			1.0.0			
 DFC:0000133	NeSL	DFC:0000131					true	false	LINE	R2-NeSL	active			1.0.0			
 DFC:0000134	R2	DFC:0000131					true	false	LINE	R2	active			1.0.0			
@@ -311,3 +311,5 @@ DFC:0000309	Plavaka	DFC:0000027					true	false	DNA	CMC-Plavaka	active			2.0.0
 DFC:0000310	Lo-group	DFC:0000257					false	false			active			2.0.0			
 DFC:0000311	Lodin	DFC:0000310					true	false	LTR	Lodin	active			2.0.0			
 DFC:0000312	Lokiretrovirus	DFC:0000310					true	false	LTR	Loki	active			2.0.0			
+DFC:0000313	Serine_Recombinase	DFC:0000012					false	false			active			2.0.0			
+DFC:0000314	IS607EU	DFC:0000313					true	false	DNA	IS607EU	active			2.0.0			

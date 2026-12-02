@@ -23,6 +23,8 @@ The new terms have no title or definition yet.
 - DFC:0000310 `Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group`, no RepeatMasker label
 - DFC:0000311 `Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group;Lodin`, LTR/Lodin
 - DFC:0000312 `Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group;Lokiretrovirus`, LTR/Loki
+- DFC:0000313 `Class_II_DNA_Transposition;Serine_Recombinase`, no RepeatMasker label
+- DFC:0000314 `Class_II_DNA_Transposition;Serine_Recombinase;IS607EU`, DNA/IS607EU
 
 ### Moved
 
@@ -67,10 +69,13 @@ The IDs stay. A path reflects any rename as well.
 - DFC:0000017: Helicase to HUH_Transposase. The old label stays as a synonym.
 - DFC:0000021: Transposase to DDE_Transposase. The old label stays as a synonym.
 - DFC:0000026: CACTA to CMCT. The old label stays as a synonym.
+- DFC:0000058: PiggyBac_Group to PiggyBac-group. The old label stays as a synonym.
 - DFC:0000016: Maverick-Mavirus to Mavirus. The old label stays as a synonym.
 - DFC:0000023: Academ-1 to AcademX. The old label stays as a synonym.
 - DFC:0000025: Academ-H to AcademH. The old label stays as a synonym.
+- DFC:0000131: R2-like to R2-group. The old label stays as a synonym.
 - DFC:0000138: Dualen to RandI. The old label stays as a synonym.
+- DFC:0000028: Chapaev_group to Chapaev-group. The old label stays as a synonym.
 - DFC:0000161: RTE-X to RTEX. The old label stays as a synonym.
 - DFC:0000227: Tad1_End to Tad1-end. The old label stays as a synonym.
 
@@ -133,12 +138,12 @@ These groupings held no families. Their members now sit elsewhere.
 
 ### Membership revised
 
-- DFC:0000123 Group-1: keeps L1 and R2-like (L1-like dissolves, Tx1 moves up); R4-like members and Proto-1 leave.
+- DFC:0000123 Group-1: keeps L1 and R2-group (was R2-like; L1-like dissolves, Tx1 moves up); R4-like members and Proto-1 leave.
 - DFC:0000139 Group-2: keeps RTE-like, gains Deceiver, Dong-R4 and RandI; R1-like members leave for Group-3.
 
 ### Synonyms and mappings
 
-- Added 25 synonyms, among them the label of every renamed term and of every merged term that names its survivor's elements. Changed the scope of 1.
+- Added 28 synonyms, among them the label of every renamed term and of every merged term that names its survivor's elements. Changed the scope of 1.
 - Removed the 194 Repbase mappings, because Repbase merges into Dfam. The built `TEClasses.tsv` loses its `repbase_equiv` column.
 - Left the Wicker, Curcio-Derbyshire and Piegu mappings on the terms they were written for, retired terms included.
 
