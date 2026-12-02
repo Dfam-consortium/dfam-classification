@@ -1,0 +1,73 @@
+name: pages
+
+# Builds the explorer page (make site) and publishes it with GitHub Pages.
+# The page holds every release tag plus any branch with unreleased terms,
+# so it is rebuilt whenever one of those may have moved:
+# - a push to main;
+# - after the validate or release workflow (pull requests, release tags);
+# - hourly, to pick up pushes to a draft branch with no pull request yet;
+# - by hand: Actions > pages > Run workflow, or `gh workflow run pages`.
+# These all run from main, which is the only branch the github-pages
+# environment lets deploy. An unchanged page is not redeployed.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [validate, release]
+    types: [completed]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # every branch and tag: each is a version on the page
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the page
+        run: make site
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Compare with the published page
+        id: compare
+        run: |
+          new=$(sha256sum build/site/index.html | cut -d' ' -f1)
+          echo "$new" > build/site/sha256.txt
+          old=$(curl -fsSL "${{ steps.pages.outputs.base_url }}/sha256.txt" 2>/dev/null || true)
+          if [ "$new" = "$old" ] && [ "${{ github.event_name }}" != workflow_dispatch ]; then
+            echo "page unchanged; not deploying"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.compare.outputs.changed == 'true'
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
