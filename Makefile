@@ -6,7 +6,7 @@ VERSION := $(shell cat VERSION)
 PREVIOUS := $(shell ls releases 2>/dev/null | grep -vx '$(VERSION)' | sort -V | tail -1)
 PREVIOUS_ARGS := $(if $(PREVIOUS),--previous-paths releases/$(PREVIOUS)/paths.tsv --previous-version $(PREVIOUS))
 
-.PHONY: all validate build roundtrip check-previous release-files ids clean
+.PHONY: all validate build roundtrip check-previous release-files ids site clean
 
 all: validate build
 
@@ -38,6 +38,12 @@ release-files: build
 
 ids:
 	$(PYTHON) scripts/assign_ids.py
+
+# The explorer page (build/site/index.html): every release tag, plus any
+# branch whose terms.tsv differs from all releases, shown as a draft.
+# Reads them from git, so it needs the tags and branches fetched.
+site:
+	$(PYTHON) scripts/build_site.py
 
 clean:
 	rm -rf build

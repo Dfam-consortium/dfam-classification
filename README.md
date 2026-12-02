@@ -7,6 +7,9 @@ see. `docs/design.md` explains the reasoning behind the layout.
 
 The repository is https://github.com/Dfam-consortium/dfam-classification.
 Releases, with the built files attached, are on its releases page.
+The explorer at https://dfam-consortium.github.io/dfam-classification/
+shows each release and the current draft as a browsable tree, and the
+changes between any two of them.
 
 ## Files
 
@@ -22,6 +25,7 @@ Releases, with the built files attached, are on its releases page.
 | `releases/` | The built files of each release |
 | `legacy/` | The Dfam 4.0 files that version 1.0.0 was converted from |
 | `scripts/` | Validation, ID assignment and build |
+| `site/` | Template for the explorer page (`make site`) |
 
 ## Editing
 

@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dfam classification explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!-- Built by scripts/build_site.py, which puts every version's terms.tsv into DATA below. Edit this template, not build/site/index.html. -->
+<style>
+/* Layout: toolbar (version, comparison, view switch, search) over a two-pane workspace: the active view on the left, the selected term's panel on the right (stacked below on phones). */
+:root {
+  --bg: #f5f7f6; --surface: #ffffff; --fg: #16201d; --muted: #5b6964; --faint: #8a9792; --line: #d4dbd8; --hover: #eaf0ed;
+  --node: #7d8a85; --sel: #0d6b5e; --sel-bg: #dcefea;
+  /* change kinds, in a validated categorical order: new, moved, label, renamed, text, retired */
+  --new: #008300; --new-bg: #ddf0dd; --renamed: #2a78d6; --renamed-bg: #dfeafa;
+  --moved: #6250d6; --moved-bg: #e7e4f9; --label: #eda100; --label-bg: #fbefd2;
+  --text: #1baf7a; --text-bg: #d9f3ea; --gone: #e34948; --gone-bg: #fbe2e2; --gone-ink: #b8302f;
+  --draft: #b4470f; --draft-bg: #fbe5d6;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111816; --surface: #19211f; --fg: #e3eae7; --muted: #95a39e; --faint: #6f7d78; --line: #2e3936; --hover: #212b28;
+  --node: #7c8a85; --sel: #5fcfbd; --sel-bg: #173a35;
+  --new: #0ca30c; --new-bg: #13301a; --renamed: #3987e5; --renamed-bg: #172b47;
+  --moved: #9085e9; --moved-bg: #2a2648; --label: #c98500; --label-bg: #3a2c0c;
+  --text: #199e70; --text-bg: #10332a; --gone: #e66767; --gone-bg: #3f1d1d; --gone-ink: #ee8f8f;
+  --draft: #f59a62; --draft-bg: #42230f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111816; --surface: #19211f; --fg: #e3eae7; --muted: #95a39e; --faint: #6f7d78; --line: #2e3936; --hover: #212b28;
+  --node: #7c8a85; --sel: #5fcfbd; --sel-bg: #173a35;
+  --new: #0ca30c; --new-bg: #13301a; --renamed: #3987e5; --renamed-bg: #172b47;
+  --moved: #9085e9; --moved-bg: #2a2648; --label: #c98500; --label-bg: #3a2c0c;
+  --text: #199e70; --text-bg: #10332a; --gone: #e66767; --gone-bg: #3f1d1d; --gone-ink: #ee8f8f;
+  --draft: #f59a62; --draft-bg: #42230f; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans);
+  padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+h1 { font: 600 22px/1.2 var(--sans); margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 4px 0 0; max-width: 90ch; }
+header .repo { font-size: 13px; color: var(--sel); }
+a { color: var(--sel); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+.banner { border-left: 3px solid var(--draft); background: var(--draft-bg); padding: 8px 12px; border-radius: 0 7px 7px 0; font-size: 13.5px; max-width: 110ch; }
+.banner[hidden] { display: none; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.pick { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 6px 13px; font-size: 13px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.search { position: relative; flex: 1 1 260px; min-width: 0; }
+.search input { width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--fg); font: inherit; }
+.sugg { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 6px 20px rgb(0 0 0 / .12); max-height: 320px; overflow-y: auto; }
+.sugg li { padding: 5px 8px; border-radius: 5px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.sugg li[aria-selected="true"], .sugg li:hover { background: var(--hover); }
+.sugg .p { color: var(--faint); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.btn { padding: 6px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-size: 13px; }
+.btn:hover { background: var(--hover); }
+select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--fg); max-width: 100%; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.legend b { font: 500 12px var(--mono); color: var(--fg); font-variant-numeric: tabular-nums; }
+.legend[hidden] { display: none; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.view { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; min-width: 0; position: relative; }
+.viewbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.viewbar[hidden] { display: none; }
+.viewbar .sp { flex: 1; }
+.stage { height: 640px; overflow: auto; position: relative; }
+.stage svg { display: block; }
+#canvas .stage { overflow: hidden; cursor: grab; }
+#canvas .stage:active { cursor: grabbing; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.crumbs button { border: 0; background: none; padding: 1px 4px; border-radius: 4px; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.crumbs button:hover { background: var(--hover); color: var(--fg); }
+.crumbs .sep { color: var(--faint); }
+.hint { color: var(--faint); font-size: 12px; }
+
+/* SVG text and marks take theme tokens */
+svg text { fill: var(--fg); font-family: var(--sans); }
+.link { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.tnode circle { stroke-width: 2; }
+.tnode text { font-size: 12.5px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.tnode.sel text { font-weight: 600; }
+.tnode.ghost text { fill: var(--gone-ink); text-decoration: line-through; }
+.card rect.box { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.card:hover rect.box { fill: var(--hover); }
+.card.focus rect.box { fill: var(--sel-bg); stroke: var(--sel); stroke-width: 1.6; }
+.card.ghost rect.box { stroke-dasharray: 4 3; stroke: var(--gone-ink); fill: var(--surface); }
+.card .nm { font-size: 13px; font-weight: 500; }
+.card.focus .nm { font-weight: 600; }
+.card.ghost.focus rect.box { fill: var(--gone-bg); stroke-width: 2; }
+.card.ghost .nm { fill: var(--gone-ink); text-decoration: line-through; }
+.card .sub { font-size: 11px; fill: var(--muted); font-family: var(--mono); }
+.card .chev { font-size: 12px; fill: var(--faint); font-family: var(--mono); }
+.card { cursor: pointer; }
+.colhead { font-size: 11px; fill: var(--faint); letter-spacing: .06em; text-transform: uppercase; }
+/* focus view: step through changes */
+.stepper .pos { color: var(--fg); font-variant-numeric: tabular-nums; }
+kbd { font: 500 11px var(--sans); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--muted); }
+/* table view */
+#table-stage table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+#table-stage th { position: sticky; top: 0; z-index: 1; background: var(--surface); text-align: left; font: 600 11.5px/1.3 var(--sans); color: var(--muted); letter-spacing: .03em; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#table-stage th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+#table-stage th[aria-sort] button { color: var(--fg); }
+#table-stage th.r, #table-stage td.r { text-align: right; }
+#table-stage td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#table-stage tbody tr { cursor: pointer; }
+#table-stage tbody tr:hover { background: var(--hover); }
+#table-stage tbody tr.sel { background: var(--sel-bg); }
+#table-stage .tn { font-weight: 500; }
+#table-stage .tt { display: block; font-size: 12.5px; color: var(--muted); }
+#table-stage tr.gh .tn { color: var(--gone-ink); text-decoration: line-through; }
+#table-stage .tp { display: block; font: 11.5px/1.4 var(--mono); color: var(--faint); }
+#table-stage td:first-child { min-width: 170px; max-width: 280px; }
+#table-stage code { font: 12px var(--mono); }
+#table-stage .badges { flex-wrap: wrap; }
+.viewbar input[type=search] { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--fg); font: inherit; font-size: 13px; width: 180px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: max(12px, env(safe-area-inset-top, 0px)); max-height: calc(100vh - 24px); overflow-y: auto; min-width: 0; }
+.panel h2 { font: 600 18px/1.25 var(--sans); margin: 0; overflow-wrap: anywhere; }
+.panel .path { font: 12px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.panel .path button { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge { font: 500 11px/1.6 var(--sans); padding: 0 7px; border-radius: 4px; color: var(--fg); background: var(--cb); display: inline-flex; gap: 5px; align-items: center; }
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.panel dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13px; }
+.panel dt { color: var(--muted); }
+.panel dd { margin: 0; overflow-wrap: anywhere; }
+.panel code { font-family: var(--mono); font-size: 12px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.note { border-left: 3px solid var(--line); padding: 2px 10px; font-size: 13px; color: var(--muted); }
+.panel h3 { font: 600 12px/1.4 var(--sans); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin: 4px 0 0; }
+.panel ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.panel .empty { color: var(--faint); font-size: 13px; margin: 0; }
+.panel .go { align-self: flex-start; }
+.panel .src { font-size: 12.5px; }
+.about { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.about .cap { display: block; font: 600 11px/1.4 var(--sans); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+.about a { overflow-wrap: anywhere; }
+.about .was { display: block; color: var(--faint); font-size: 12.5px; }
+.about .was s { text-decoration-color: var(--gone-ink); }
+footer { color: var(--faint); font-size: 12px; }
+
+@media (max-width: 900px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; max-height: none; }
+  .stage { height: 520px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Dfam classification explorer</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <a class="repo" id="repo" target="_blank" rel="noopener">Repository ↗</a>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="bar">
+    <label class="pick">Version <select id="ver"></select></label>
+    <label class="pick">Compare with <select id="cmp"></select></label>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="View">
+      <button id="v-focus" data-v="focus" aria-pressed="true">Focus</button>
+      <button id="v-canvas" data-v="canvas" aria-pressed="false">Tree canvas</button>
+      <button id="v-table" data-v="table" aria-pressed="false">Table</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Find a term by name, RM type/subtype, DFC ID or synonym" aria-label="Search terms" aria-controls="sugg" aria-autocomplete="list">
+      <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+
+  <div class="work">
+    <div>
+      <section class="view" id="focus" aria-label="Focus view">
+        <div class="viewbar stepper" id="stepper">
+          <button class="btn" id="s-prev" aria-label="Previous change">‹ Back</button>
+          <button class="btn" id="s-next" aria-label="Next change">Next ›</button>
+          <select id="s-kind" aria-label="Which changes to step through"></select>
+          <span class="pos" id="s-pos" aria-live="polite"></span>
+          <span class="badges" id="s-kinds"></span>
+        </div>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="stage" id="focus-stage"></div>
+        <div class="viewbar"><span class="hint" id="f-hint"></span></div>
+      </section>
+      <section class="view" id="canvas" aria-label="Tree canvas" hidden>
+        <div class="viewbar">
+          <button class="btn" id="c-all">Expand all</button>
+          <button class="btn" id="c-changes">Open changed branches</button>
+          <button class="btn" id="c-collapse">Collapse</button>
+          <button class="btn" id="c-fit">Fit</button>
+          <span class="sp"></span><span class="hint">Drag to pan, scroll or pinch to zoom. Select a node to open or close it.</span>
+        </div>
+        <div class="stage" id="canvas-stage"></div>
+      </section>
+      <section class="view" id="table" aria-label="Table of terms" hidden>
+        <div class="viewbar">
+          <label>Show <select id="t-show"></select></label>
+          <input type="search" id="t-filter" placeholder="Filter rows" aria-label="Filter rows">
+          <span class="sp"></span><span class="hint" id="t-count"></span>
+        </div>
+        <div class="stage" id="table-stage"></div>
+      </section>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <footer id="footer"></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const DATA = /*__DATA__*/null;
+// in the validated colour order
+const KINDS = {
+  new: ['New', 'new'], moved: ['Moved', 'moved'], label: ['RM type/subtype changed', 'label'], renamed: ['Renamed', 'renamed'],
+  text: ['Title or description changed', 'text'], merged: ['Merged away', 'gone'], removed: ['Retired', 'gone']
+};
+const PRIMARY = ['new', 'moved', 'renamed', 'label', 'text'];  // which one colours a term that has several
+const fmt = n => (n || 0).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = p => p.replace('Interspersed_Repeat;Transposable_Element;', '…;');
+const LINE = 'Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE';
+const VERSIONS = DATA.versions, VER = new Map(VERSIONS.map(v => [v.key, v]));
+const vname = v => v.kind === 'release' ? v.version : v.key.endsWith('-unreleased') ? `${v.version} + unreleased changes` : `${v.version} draft`;
+document.getElementById('repo').href = DATA.repo;
+
+/* ---------- one version's terms as objects, and the tree built from them ---------- */
+const parsed = new Map();
+function termsOf(v) {
+  if (!parsed.has(v.key)) {
+    const ts = v.terms.map((r, i) => Object.assign(Object.fromEntries(DATA.fields.map((f, j) => [f, r[j]])), { row: i }));
+    const byId = new Map(ts.map(t => [t.id, t]));
+    const pathOf = t => { const p = []; for (let x = t, g = 0; x && g < 60; x = byId.get(x.parent), g++) p.unshift(x.label); return p.join(';'); };
+    ts.forEach(t => { t.path = pathOf(t); t.rm = t.rm_type ? t.rm_type + (t.rm_subtype ? '/' + t.rm_subtype : '') : ''; t.active = t.status !== 'obsolete'; });
+    const group = (rows, f) => { const m = new Map(); rows.forEach(r => { const k = r[0]; if (!m.has(k)) m.set(k, []); m.get(k).push(f(r)); }); return m; };
+    parsed.set(v.key, { ts, byId, syn: group(v.synonyms, r => [r[1], r[2]]),
+      map: group(v.mappings, r => [r[1].replace(/^skos:/, ''), r[2], r[3]]) });
+  }
+  return parsed.get(v.key);
+}
+
+let V, B, ROOT, byKey, byId, byPath, all, CHANGES, ORDER, C, kindsOf;
+const state = { view: 'focus', delta: false, sel: null, focus: null, open: new Set(['__root']) };
+
+function load(vKey, bKey) {
+  V = VER.get(vKey); B = bKey ? VER.get(bKey) : null;
+  state.delta = !!B;
+  const cur = termsOf(V), old = B ? termsOf(B) : null;
+  // families: Dfam 4.0 counts by term; a retired term's families go to the term it was merged into
+  const survivor = id => { let t = cur.byId.get(id), g = 0; while (t && !t.active && t.replaced_by && g++ < 20) t = cur.byId.get(t.replaced_by); return t && t.active ? t : null; };
+  const fam = new Map();
+  cur.ts.forEach(t => { const s = survivor(t.id), n = DATA.counts[t.id] || 0; if (s && n) fam.set(s.id, (fam.get(s.id) || 0) + n); });
+  const provisional = new Set(V.provisional || []);
+
+  ROOT = { name: 'All classes', key: '__root', path: '', status: [], children: [], ghosts: [], dfam: 0, rm: '', isRoot: true, syn: [], maps: [] };
+  byKey = new Map(); byId = new Map(); byPath = new Map(); all = [];
+  const nodes = new Map();
+  cur.ts.filter(t => t.active).forEach(t => nodes.set(t.id, {
+    id: t.id, key: t.id, name: t.label, path: t.path, row: t.row, rm: t.rm, assignable: t.assignable === 'true',
+    title: t.title, definition: t.definition, link: t.hyperlink, comment: t.comment, provisional: provisional.has(t.id),
+    status: [], children: [], ghosts: [], dfam: fam.get(t.id) || 0, syn: cur.syn.get(t.id) || [], maps: cur.map.get(t.id) || [] }));
+  nodes.forEach(n => { const t = cur.byId.get(n.id); (nodes.get(t.parent) || ROOT).children.push(n); });
+
+  if (old) {
+    nodes.forEach(n => {
+      const o = old.byId.get(n.id);
+      if (!o || !o.active) { n.status.push('new'); return; }
+      const t = cur.byId.get(n.id);
+      if (o.parent !== t.parent) n.status.push('moved');
+      if (o.label !== t.label) { n.status.push('renamed'); n.oldName = o.label; }
+      if (o.rm !== t.rm) { n.status.push('label'); n.oldRm = o.rm; }
+      const was = {};
+      [['title', 'title'], ['definition', 'definition'], ['link', 'hyperlink']].forEach(([k, f]) => { if (o[f] !== t[f]) was[k] = o[f]; });
+      if (Object.keys(was).length) { n.status.push('text'); n.was = was; }
+      if (o.path !== t.path) n.oldPath = o.path;
+    });
+    // terms active in the earlier version but not in this one, shown where they used to hang
+    old.ts.filter(o => o.active && !nodes.has(o.id)).forEach(o => {
+      let a = old.byId.get(o.parent);
+      while (a && !nodes.has(a.id)) a = old.byId.get(a.parent);
+      const t = cur.byId.get(o.id), s = t && t.replaced_by ? survivor(o.id) : null;
+      (a ? nodes.get(a.id) : ROOT).ghosts.push({ name: o.label, id: o.id, rm: o.rm, oldPath: o.path, row: o.row,
+        kind: s ? 'merged' : 'removed', into: s ? s.id : null,
+        consider: t && t.consider ? t.consider.split(/[\s,|]+/).filter(x => nodes.has(x)) : [],
+        dfam: DATA.counts[o.id] || 0, title: o.title, definition: o.definition, link: o.hyperlink, comment: t ? t.comment : '' });
+    });
+  }
+
+  (function prep(n, parent, depth) {
+    n.parent = parent; n.depth = depth;
+    n.children.sort((a, b) => a.row - b.row);
+    n.primary = PRIMARY.find(k => n.status.includes(k)) || null;
+    n.ghostNodes = n.ghosts.sort((a, b) => a.row - b.row).map(g => ({ name: g.name, key: 'ghost:' + g.id, ghost: true, g, parent: n, depth: depth + 1, children: [], status: [], ghostNodes: [] }));
+    n.children.forEach(c => prep(c, n, depth + 1));
+    n.subDfam = n.dfam + n.children.reduce((a, c) => a + c.subDfam, 0);
+    n.nDesc = n.children.reduce((a, c) => a + 1 + c.nDesc, 0);
+    n.changed = !!(n.primary || n.ghostNodes.length);
+    n.subChanged = n.changed || n.children.some(c => c.subChanged);
+    byKey.set(n.key, n); if (n.id) byId.set(n.id, n); byPath.set(n.path, n);
+    n.ghostNodes.forEach(g => byKey.set(g.key, g));
+    if (!n.isRoot) all.push(n);
+  })(ROOT, null, 0);
+
+  // the changes in tree order, for the stepper and the table
+  ORDER = new Map(); CHANGES = [];
+  (function walk(n) {
+    ORDER.set(n.key, ORDER.size);
+    const k = PRIMARY.filter(x => n.status.includes(x));
+    if (!n.isRoot && k.length) CHANGES.push({ n, kinds: Object.keys(KINDS).filter(x => k.includes(x)) });
+    n.children.forEach(walk);
+    n.ghostNodes.forEach(g => { ORDER.set(g.key, ORDER.size); CHANGES.push({ n: g, kinds: [g.g.kind] }); });
+  })(ROOT);
+  kindsOf = new Map(CHANGES.map(c => [c.n.key, c.kinds]));
+  C = {}; CHANGES.forEach(c => c.kinds.forEach(k => C[k] = (C[k] || 0) + 1));
+  all.forEach(n => n.text = [n.name, n.rm, n.oldRm, n.oldName, n.id, n.title, n.definition, ...n.syn.map(s => s[0]), ...n.ghostNodes.map(g => g.name)].filter(Boolean).join(' ').toLowerCase());
+
+  header(); legend(); stepperOptions(); tableOptions();
+}
+
+/* ---------- header, banner, legend ---------- */
+function header() {
+  const nT = all.length, nR = termsOf(V).ts.length - nT;
+  const src = V.kind === 'release' ? `Released as tag <code>${esc(V.ref)}</code>` : `From branch <code>${esc(V.ref)}</code>`;
+  const later = VERSIONS.slice(VERSIONS.indexOf(V) + 1).filter(v => v.kind === 'draft');
+  document.getElementById('lede').innerHTML = `Version ${esc(vname(V))}${V.note ? ` (${esc(V.note)})` : ''}: ${nT} terms` +
+    (nR ? `, plus ${nR} retired` : '') + `. ${src}, commit <a href="${DATA.repo}/commit/${V.commit}" target="_blank" rel="noopener"><code>${V.commit}</code></a>, ${V.date}.` +
+    (B ? ` Changes are shown against ${esc(vname(B))}.` : '') +
+    later.map(v => ` <a href="?v=${encodeURIComponent(v.key)}&amp;vs=${encodeURIComponent(V.key)}" data-ver="${esc(v.key)}">See the ${esc(vname(v))} and what it changes</a>.`).join('');
+  document.querySelectorAll('#lede [data-ver]').forEach(a => a.onclick = e => {
+    e.preventDefault(); verSel.value = a.dataset.ver; cmpOptions(a.dataset.ver, V.key); switchTo(a.dataset.ver, cmpSel.value); });
+  const ban = document.getElementById('banner');
+  ban.hidden = V.kind === 'release';
+  if (!ban.hidden) {
+    const p = V.provisional || [];
+    ban.innerHTML = `<b>This is a draft, not a release.</b> It follows branch <code>${esc(V.ref)}</code> and changes as the curators revise it. ` +
+      (p.length ? `Its ${p.length} new IDs (${esc(p[0])}${p.length > 1 ? ' to ' + esc(p[p.length - 1]) : ''}) are provisional until ${esc(V.version)} is released.` : '');
+  }
+  document.getElementById('footer').innerHTML = `Built from <a href="${DATA.repo}" target="_blank" rel="noopener">${esc(DATA.repo.replace('https://', ''))}</a>. ` +
+    `Versions: ${VERSIONS.map(v => `${esc(vname(v))} (<code>${v.commit}</code>)`).join(', ')}. ` +
+    `Family counts are the Dfam 4.0 assignments, so terms new since 4.0 show none.`;
+}
+function legend() {
+  const el = document.getElementById('legend');
+  el.hidden = !state.delta;
+  el.innerHTML = Object.entries(KINDS).filter(([k]) => C[k]).map(([k, [t, c]]) =>
+    `<span style="--c:var(--${c})"><i></i>${t} <b>${C[k]}</b></span>`).join('') || '<span>No differences.</span>';
+}
+function color(n) {
+  if (n.ghost) return 'var(--gone)';
+  if (!state.delta || !n.primary) return 'var(--node)';
+  return `var(--${KINDS[n.primary][1]})`;
+}
+const kids = n => state.delta ? n.children.concat(n.ghostNodes) : n.children;
+const ancestors = n => { const a = []; for (let p = n; p; p = p.parent) a.unshift(p); return a; };
+
+/* ---------- version pickers and the address bar ---------- */
+const verSel = document.getElementById('ver'), cmpSel = document.getElementById('cmp');
+verSel.innerHTML = VERSIONS.map(v => `<option value="${esc(v.key)}">${esc(vname(v))}${v.note ? ' (' + esc(v.note) + ')' : ''}${v.kind === 'draft' ? ` (branch ${esc(v.ref)}, ${v.date})` : ''}</option>`).join('');
+const earlierThan = vKey => VERSIONS.slice(0, VERSIONS.findIndex(v => v.key === vKey));
+// by default a version is compared with the latest release before it
+const defaultCmp = vKey => { const e = earlierThan(vKey); return (e.filter(v => v.kind === 'release').pop() || e.pop() || { key: '' }).key; };
+function cmpOptions(vKey, want) {
+  const earlier = earlierThan(vKey);
+  cmpSel.innerHTML = `<option value="">nothing</option>` + earlier.map(v => `<option value="${esc(v.key)}">${esc(vname(v))}</option>`).reverse().join('');
+  cmpSel.disabled = !earlier.length;
+  const pick = want === undefined ? defaultCmp(vKey) : want;
+  cmpSel.value = earlier.some(v => v.key === pick) ? pick : '';
+}
+function syncUrl() {
+  const p = new URLSearchParams();
+  if (V.key !== DATA.start || cmpSel.value !== defaultCmp(V.key)) { p.set('v', V.key); p.set('vs', cmpSel.value); }
+  const n = state.focus && state.focus.ghost ? state.focus.g : state.sel;
+  const h = n && n.id ? '#' + n.id.replace(':', '-') : '';
+  try { history.replaceState(null, '', (p.toString() ? '?' + p : location.pathname) + h); } catch (e) {}
+}
+function switchTo(vKey, bKey) {
+  const keep = state.focus && state.focus.ghost ? state.focus.g.id : state.sel && state.sel.id;
+  load(vKey, bKey);
+  document.getElementById('stepper').hidden = !state.delta;
+  document.getElementById('f-hint').innerHTML = 'Select a card to move into it. Keys: <kbd>←</kbd> parent, <kbd>→</kbd> first child, <kbd>↑</kbd> <kbd>↓</kbd> siblings' +
+    (state.delta ? ', <kbd>N</kbd> / <kbd>B</kbd> next / back change.' : '.');
+  const n = (keep && (byId.get(keep) || byKey.get('ghost:' + keep))) || byPath.get(LINE) || ROOT;
+  select(n, { instant: true, center: true });
+}
+verSel.onchange = () => { cmpOptions(verSel.value); switchTo(verSel.value, cmpSel.value); };
+cmpSel.onchange = () => switchTo(verSel.value, cmpSel.value);
+
+/* ---------- selection, panel ---------- */
+function badge(k, text) { const [t, c] = KINDS[k]; return `<span class="badge" style="--c:var(--${c});--cb:var(--${c}-bg)">${esc(text || t)}</span>`; }
+function select(n, opts = {}) {
+  if (!n) return;
+  if (n.ghost) { focusGhost(n, opts); return; }
+  state.sel = n;
+  if (!n.isRoot) { ancestors(n).forEach(a => state.open.add(a.key)); state.focus = n; } else state.focus = ROOT;
+  syncUrl();
+  renderPanel();
+  if (!opts.quiet) renderView(opts);
+}
+const srcLink = (v, row) => `<a class="src" href="${DATA.repo}/blob/${v.commit}/terms.tsv?plain=1#L${row + 2}" target="_blank" rel="noopener">terms.tsv line ${row + 2} in ${esc(vname(v))} ↗</a>`;
+// the term's text fields, captioned with the names used in terms.tsv; with a comparison, what they were
+function about(t, isNew, was) {
+  const w = k => was && k in was ? `<span class="was">was: ${was[k] ? `<s>${esc(was[k])}</s>` : 'empty'}</span>` : '';
+  const field = (cap, k) => `<div class="fld"><span class="cap">${cap}</span>${t[k] ? esc(t[k]) : `<span class="hint">${isNew ? 'none yet (new term)' : 'none'}</span>`}${w(k)}</div>`;
+  let link = '';
+  if (t.link && /^https?:\/\//.test(t.link)) {
+    let host = t.link; try { host = new URL(t.link).hostname.replace(/^www\./, ''); } catch (e) {}
+    link = `<div class="fld"><span class="cap">Hyperlink</span><a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">${esc(host)} ↗</a>${w('link')}</div>`;
+  } else if (was && 'link' in was) link = `<div class="fld"><span class="cap">Hyperlink</span><span class="hint">none</span>${w('link')}</div>`;
+  return `<div class="about">${field('Title', 'title')}${field('Description', 'definition')}${link}</div>`;
+}
+function renderGhostPanel(gn) {
+  const g = gn.g, into = g.into && byId.get(g.into);
+  const cons = g.consider.map(id => byId.get(id)).filter(Boolean);
+  document.getElementById('panel').innerHTML = `
+    <h2 style="text-decoration:line-through;color:var(--gone-ink)">${esc(g.name)}</h2>
+    <div class="badges">${badge(g.kind)}</div>
+    ${about(g)}
+    <dl>
+      <dt>Was</dt><dd><code>${esc(short(g.oldPath))}</code></dd>
+      <dt>ID</dt><dd><code>${esc(g.id)}</code> (retired in ${esc(vname(V))})</dd>
+      ${g.rm ? `<dt>RM type/subtype</dt><dd><code>${esc(g.rm)}</code></dd>` : ''}
+      ${into ? `<dt>Merged into</dt><dd><button class="btn" data-go="${into.id}">${esc(into.name)}</button></dd>` : ''}
+      ${cons.length ? `<dt>Consider</dt><dd>${cons.map(c => `<button class="btn" data-go="${c.id}">${esc(c.name)}</button>`).join(' ')}</dd>` : ''}
+      ${g.dfam ? `<dt>Dfam 4.0 fam.</dt><dd class="num">${fmt(g.dfam)}${into ? ` <span class="hint">(counted under ${esc(into.name)})</span>` : ''}</dd>` : ''}
+    </dl>
+    ${g.comment ? `<div class="note">${esc(g.comment)}</div>` : ''}
+    ${srcLink(B, g.row)}`;
+  document.querySelectorAll('#panel [data-go]').forEach(b => b.onclick = () => select(byId.get(b.dataset.go), { center: true }));
+}
+// a retired term: focus its card (it sits among its old siblings) and show its panel
+function focusGhost(gn, opts = {}) {
+  state.focus = gn; state.sel = gn.parent;
+  syncUrl();
+  renderGhostPanel(gn);
+  if (!opts.quiet) renderView(opts);
+}
+function renderPanel() {
+  const n = state.sel, el = document.getElementById('panel');
+  if (!n || n.isRoot) {
+    el.innerHTML = `<h2>All classes</h2>
+      <p class="empty">Select a term in any view, or search for one, to see its details here.</p>
+      <dl><dt>Terms</dt><dd class="num">${all.length}</dd><dt>Dfam 4.0 fam.</dt><dd class="num">${fmt(ROOT.subDfam)}</dd></dl>
+      <p class="empty">Family counts are the Dfam 4.0 assignments, by term ID. A term merged away passes its families to the term it merged into; families that will move to a new term are not counted under it yet.</p>`;
+    return;
+  }
+  const crumbs = ancestors(n).slice(1, -1).map(a => `<button data-k="${esc(a.key)}">${esc(a.name)}</button>`).join(' › ');
+  const rows = [];
+  rows.push(['ID', `<code>${n.id}</code>${n.provisional ? ' <span class="hint">(provisional)</span>' : ''}`]);
+  rows.push(['Name', `<code>${esc(n.name)}</code>`]);
+  rows.push(['RM type/subtype', !n.rm && !n.oldRm ? '<span class="hint">none (a grouping: no families assigned here)</span>' : state.delta && n.status.includes('label')
+    ? `<code>${esc(n.oldRm || 'none')}</code> → <code>${esc(n.rm || 'none')}</code>` : `<code>${esc(n.rm || 'none')}</code>`]);
+  if (state.delta && n.oldPath) rows.push(['Was', `<code>${esc(short(n.oldPath))}</code>`]);
+  rows.push(['Dfam 4.0 fam.', `<span class="num">${fmt(n.dfam)}</span>${n.children.length ? ` <span class="hint">(${fmt(n.subDfam)} with subterms)</span>` : ''}`]);
+  if (n.children.length) rows.push(['Subterms', `<span class="num">${n.children.length}</span> direct, ${n.nDesc} in all`]);
+  const merged = n.ghostNodes.filter(g => g.g.kind === 'merged').map(g => g.name);
+  const mergedIn = state.delta ? CHANGES.filter(c => c.n.ghost && c.n.g.into === n.id).map(c => c.n.name) : [];
+  el.innerHTML = `
+    <div class="path">${crumbs || 'top level'}</div>
+    <h2>${esc(n.name)}</h2>
+    ${state.delta && n.status.length ? `<div class="badges">${n.status.map(s => badge(s, s === 'renamed' ? 'Renamed from ' + n.oldName : null)).join('')}</div>` : ''}
+    ${about(n, n.provisional, state.delta ? n.was : null)}
+    <dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+    ${n.comment ? `<div class="note">${esc(n.comment)}</div>` : ''}
+    ${mergedIn.length ? `<h3>Merged into this term</h3><ul>${mergedIn.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+    ${n.syn.length ? `<h3>Synonyms</h3><ul>${n.syn.map(s => `<li>${esc(s[0])} <span class="hint">${esc(s[1])}</span></li>`).join('')}</ul>` : ''}
+    ${n.maps.length ? `<h3>Mappings</h3><ul>${n.maps.map(m => `<li>${esc(m[2])}: ${esc(m[1])} <span class="hint">${esc(m[0])}</span></li>`).join('')}</ul>` : ''}
+    ${srcLink(V, n.row)}
+    ${state.view !== 'focus' ? `<button class="btn go" id="to-focus">Show in focus view</button>` : ''}`;
+  el.querySelectorAll('.path button').forEach(b => b.onclick = () => select(byKey.get(b.dataset.k)));
+  const tf = document.getElementById('to-focus'); if (tf) tf.onclick = () => setView('focus');
+}
+
+/* ---------- views ---------- */
+const VIEWS = ['focus', 'canvas', 'table'];
+function setView(v) {
+  state.view = v;
+  VIEWS.forEach(x => {
+    document.getElementById(x).hidden = x !== v;
+    document.getElementById('v-' + x).setAttribute('aria-pressed', x === v);
+  });
+  if (state.focus && state.focus.ghost) renderGhostPanel(state.focus); else renderPanel();
+  renderView({ instant: true, center: true });
+}
+function renderView(opts = {}) {
+  if (state.view === 'focus') renderFocus(opts);
+  else if (state.view === 'canvas') renderCanvas(opts);
+  else renderTable(opts);
+}
+const dur = opts => opts.instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+
+/* ---- Focus: parent | node and its siblings | children, sliding as you move ---- */
+const F = { W: 250, H: 46, gap: 70, row: 54, top: 30 };
+const fsvg = d3.select('#focus-stage').append('svg');
+const fLinks = fsvg.append('g'), fHeads = fsvg.append('g'), fCards = fsvg.append('g');
+let fPrevDepth = 0;
+function subline(n) {
+  if (n.ghost) return n.g.kind === 'merged' ? `merged into ${byId.get(n.g.into).name}` : 'retired';
+  const parts = [];
+  if (n.rm) parts.push(n.rm);
+  if (n.subDfam) parts.push(fmt(n.subDfam) + ' fam.');
+  return parts.join(' · ') || (n.isRoot ? '' : 'grouping');
+}
+function renderFocus(opts = {}) {
+  const f = state.focus, p = f.parent;
+  const sibs = p ? kids(p) : [f], ch = f.ghost ? [] : kids(f);
+  // phones: drop the parent column (the breadcrumb has it) and fit two columns to the screen
+  const stageEl = document.getElementById('focus-stage'), sw = stageEl.clientWidth || 900;
+  const narrow = sw < 640, gap = narrow ? 28 : F.gap;
+  const W = narrow ? Math.max(140, Math.floor((sw - 24 - gap) / 2)) : F.W;
+  const nameMax = Math.floor((W - 40) / 7.6), subMax = Math.floor((W - 58) / 6.7);  // leave room for the child count
+  const items = [];
+  const fi = Math.max(0, sibs.indexOf(f));
+  const fy = Math.max(fi * F.row, (ch.length - 1) / 2 * F.row);  // focus row, leaves room above for children
+  const off = fy - fi * F.row;
+  if (p && !narrow) items.push({ n: p, col: 0, y: fy });
+  sibs.forEach((s, i) => items.push({ n: s, col: 1, y: off + i * F.row }));
+  ch.forEach((c, j) => items.push({ n: c, col: 2, y: fy + (j - (ch.length - 1) / 2) * F.row }));
+  const minY = Math.min(...items.map(d => d.y));
+  items.forEach(d => d.y += F.top - minY);
+  const X = c => 12 + (narrow ? c - 1 : c) * (W + gap);
+  const height = Math.max(...items.map(d => d.y)) + F.H + 20;
+  const width = X(2) + W + 12;
+  fsvg.attr('width', width).attr('height', height).attr('viewBox', `0 0 ${width} ${height}`);
+  const deeper = f.depth >= fPrevDepth; fPrevDepth = f.depth;
+  const shift = deeper ? -(W + gap) : (W + gap);
+  const t = d3.transition().duration(dur(opts)).ease(d3.easeCubicInOut);
+
+  const heads = [p ? 'Parent' : null, p ? (sibs.length > 1 ? `Siblings (${sibs.length})` : 'Term') : 'Top', ch.length ? `Children (${ch.length})` : 'No subterms'];
+  fHeads.selectAll('text').data(heads).join('text').attr('class', 'colhead').attr('x', (d, i) => X(i) + 2).attr('y', 16)
+    .text((d, i) => narrow && i === 0 ? '' : d || '');
+
+  const cards = fCards.selectAll('g.card').data(items, d => d.n.key);
+  cards.exit().transition(t).attr('transform', d => `translate(${X(d.col) + shift},${d.y})`).style('opacity', 0).remove();
+  const enter = cards.enter().append('g').attr('class', 'card')
+    .attr('transform', d => `translate(${X(d.col) - shift * 0.6},${d.y})`).style('opacity', 0)
+    .attr('tabindex', 0).attr('role', 'button')
+    .on('click', (e, d) => select(d.n)).on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d.n); } });
+  enter.append('rect').attr('class', 'box').attr('width', F.W).attr('height', F.H).attr('rx', 7);
+  enter.append('rect').attr('class', 'stripe').attr('width', 4).attr('height', F.H - 12).attr('x', 0).attr('y', 6).attr('rx', 2);
+  enter.append('text').attr('class', 'nm').attr('x', 14).attr('y', 19);
+  enter.append('text').attr('class', 'sub').attr('x', 14).attr('y', 36);
+  enter.append('text').attr('class', 'chev').attr('x', F.W - 10).attr('y', 28).attr('text-anchor', 'end');
+  const all_ = enter.merge(cards);
+  all_.select('.box').attr('width', W);
+  all_.select('.chev').attr('x', W - 10);
+  all_.classed('focus', d => d.n === f).classed('ghost', d => !!d.n.ghost).attr('aria-label', d => d.n.name);
+  all_.select('.stripe').style('fill', d => color(d.n)).style('opacity', d => (d.n.ghost || (state.delta && d.n.primary)) ? 1 : 0.35);
+  all_.select('.nm').text(d => d.n.name.length > nameMax ? d.n.name.slice(0, nameMax - 1) + '…' : d.n.name);
+  all_.select('.sub').text(d => { const s = subline(d.n); return s.length > subMax ? s.slice(0, subMax - 1) + '…' : s; });
+  all_.select('.chev').text(d => !d.n.ghost && d.n.children.length && d.col !== 0 ? `${d.n.children.length} ›` : '');
+  all_.select('title').remove(); all_.append('title').text(d => d.n.ghost ? short(d.n.g.oldPath) : short(d.n.path || 'All classes'));
+  all_.transition(t).attr('transform', d => `translate(${X(d.col)},${d.y})`).style('opacity', 1);
+
+  const pos = new Map(items.map(d => [d.n.key, d]));
+  const links = [];
+  if (p && !narrow) sibs.forEach(s => links.push([p, s]));
+  ch.forEach(c => links.push([f, c]));
+  const lk = d => {
+    const a = pos.get(d[0].key), b = pos.get(d[1].key);
+    const x1 = X(a.col) + W, y1 = a.y + F.H / 2, x2 = X(b.col), y2 = b.y + F.H / 2, mx = (x1 + x2) / 2;
+    return `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  };
+  fLinks.selectAll('path').data(links, d => d[0].key + '>' + d[1].key)
+    .join(en => en.append('path').attr('class', 'link').attr('d', lk).style('opacity', 0),
+          up => up, ex => ex.transition(t).style('opacity', 0).remove())
+    .attr('stroke-dasharray', d => d[1].ghost ? '4 3' : null)
+    .transition(t).attr('d', lk).style('opacity', 1);
+
+  const cr = document.getElementById('crumbs');
+  cr.innerHTML = ancestors(f).map((a, i, arr) => (i ? '<span class="sep">›</span>' : '') +
+    `<button data-k="${esc(a.key)}" ${i === arr.length - 1 ? 'aria-current="true" style="color:var(--fg);font-weight:600"' : ''}>${esc(a.name)}</button>`).join('');
+  cr.querySelectorAll('button').forEach(b => b.onclick = () => select(byKey.get(b.dataset.k)));
+  const fd = pos.get(f.key);
+  if (fd) stageEl.scrollTo({ top: Math.max(0, fd.y - stageEl.clientHeight / 2 + F.H / 2),
+    left: narrow ? 0 : Math.max(0, X(1) - 12 - (stageEl.clientWidth - (W * 2 + gap)) / 2), behavior: dur(opts) ? 'smooth' : 'auto' });
+  updateStepper();
+}
+document.addEventListener('keydown', e => {
+  if (state.view !== 'focus' || e.target.matches('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const f = state.focus, p = f.parent;
+  let t = null;
+  if (e.key === 'ArrowLeft') t = p;
+  else if (e.key === 'ArrowRight') t = f.ghost ? null : f.children[0];
+  else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && p) {
+    const s = kids(p), i = s.indexOf(f) + (e.key === 'ArrowDown' ? 1 : -1);
+    t = s[i];
+  } else if (state.delta && (e.key === 'n' || e.key === 'N')) { e.preventDefault(); step(1); return; }
+  else if (state.delta && (e.key === 'b' || e.key === 'B' || e.key === 'p' || e.key === 'P')) { e.preventDefault(); step(-1); return; }
+  if (t) { e.preventDefault(); select(t); }
+});
+
+/* ---- Step through the changes, in tree order ---- */
+const sKind = document.getElementById('s-kind');
+function stepperOptions() {
+  const was = sKind.value;
+  sKind.innerHTML = `<option value="all">All changes (${CHANGES.length})</option>` + Object.entries(KINDS)
+    .filter(([k]) => C[k]).map(([k, [t]]) => `<option value="${k}">${t} (${C[k]})</option>`).join('');
+  sKind.value = [...sKind.options].some(o => o.value === was) ? was : 'all';
+}
+const stepList = () => sKind.value === 'all' ? CHANGES : CHANGES.filter(c => c.kinds.includes(sKind.value));
+function step(dir) {
+  const list = stepList(); if (!list.length) return;
+  const here = ORDER.get(state.focus.key) ?? -1;
+  let t = dir > 0 ? list.find(c => ORDER.get(c.n.key) > here) : [...list].reverse().find(c => ORDER.get(c.n.key) < here);
+  if (!t) t = dir > 0 ? list[0] : list[list.length - 1];  // wrap around
+  select(t.n);
+}
+function updateStepper() {
+  if (!state.delta) return;
+  const list = stepList(), i = list.findIndex(c => c.n === state.focus);
+  const here = ORDER.get(state.focus.key) ?? -1, before = list.filter(c => ORDER.get(c.n.key) < here).length;
+  document.getElementById('s-pos').textContent = !list.length ? 'no differences' : i >= 0 ? `${i + 1} of ${list.length}`
+    : `${list.length} change${list.length === 1 ? '' : 's'}; ${before} before this point`;
+  document.getElementById('s-kinds').innerHTML = i >= 0 ? list[i].kinds.map(k => badge(k)).join('') : '';
+}
+document.getElementById('s-next').onclick = () => step(1);
+document.getElementById('s-prev').onclick = () => step(-1);
+sKind.onchange = () => updateStepper();
+
+/* ---- Tree canvas: the full collapsible tree, like the Dfam site ---- */
+const cStage = document.getElementById('canvas-stage');
+const csvg = d3.select(cStage).append('svg').attr('width', '100%').attr('height', '100%');
+const cg = csvg.append('g'), cLinks = cg.append('g'), cNodes = cg.append('g');
+const zoom = d3.zoom().scaleExtent([0.15, 2.5]).on('zoom', e => cg.attr('transform', e.transform));
+csvg.call(zoom).on('dblclick.zoom', null);
+const prevPos = new Map();
+let cInit = false;
+function renderCanvas(opts = {}) {
+  const root = d3.hierarchy(ROOT, n => (state.open.has(n.key) && !n.ghost) ? kids(n) : null);
+  d3.tree().nodeSize([22, 230])(root);
+  const nodes = root.descendants(), links = root.links();
+  const t = d3.transition().duration(dur(opts)).ease(d3.easeCubicInOut);
+  const from = d => { for (let a = d.parent; a; a = a.parent) if (prevPos.has(a.data.key)) return prevPos.get(a.data.key); return { x: 0, y: 0 }; };
+  const diag = (s, d) => `M${s.y},${s.x}C${(s.y + d.y) / 2},${s.x} ${(s.y + d.y) / 2},${d.x} ${d.y},${d.x}`;
+
+  cLinks.selectAll('path').data(links, d => d.target.data.key)
+    .join(en => en.append('path').attr('class', 'link').attr('d', d => { const o = from(d.target); return diag(o, o); }),
+          up => up, ex => ex.transition(t).style('opacity', 0).remove())
+    .attr('stroke-dasharray', d => d.target.data.ghost ? '4 3' : null)
+    .transition(t).attr('d', d => diag(d.source, d.target)).style('opacity', 1);
+
+  const ns = cNodes.selectAll('g.tnode').data(nodes, d => d.data.key);
+  ns.exit().transition(t).style('opacity', 0).remove();
+  const en = ns.enter().append('g').attr('class', 'tnode')
+    .attr('transform', d => { const o = from(d); return `translate(${o.y},${o.x})`; }).style('opacity', 0)
+    .style('cursor', 'pointer').attr('tabindex', 0).attr('role', 'button')
+    .on('click', (e, d) => canvasClick(d.data)).on('keydown', (e, d) => { if (e.key === 'Enter') canvasClick(d.data); });
+  en.append('circle').attr('r', 5);
+  en.append('text').attr('class', 'lab').attr('dy', '0.32em').attr('x', 9);
+  en.append('title');
+  const m = en.merge(ns);
+  m.classed('sel', d => d.data === state.sel).classed('ghost', d => !!d.data.ghost);
+  m.select('circle').style('stroke', d => d.data === state.sel ? 'var(--sel)' : color(d.data))
+    .attr('stroke-width', d => d.data === state.sel ? 3 : 2)
+    .attr('stroke-dasharray', d => d.data.ghost ? '2 2' : null)
+    .style('fill', d => (!d.data.ghost && d.data.children.length && !state.open.has(d.data.key)) ? color(d.data) : 'var(--surface)');
+  m.select('.lab').text(d => d.data.name + ((!d.data.ghost && !state.open.has(d.data.key) && d.data.children.length) ? `  (${d.data.nDesc})` : ''));
+  m.select('title').text(d => d.data.ghost ? `${d.data.name}: ${KINDS[d.data.g.kind][0].toLowerCase()}` : `${short(d.data.path || 'All classes')}${d.data.rm ? '\n' + d.data.rm : ''}\n${fmt(d.data.subDfam)} Dfam 4.0 families`);
+  m.transition(t).attr('transform', d => `translate(${d.y},${d.x})`).style('opacity', 1);
+  prevPos.clear(); nodes.forEach(d => prevPos.set(d.data.key, { x: d.x, y: d.y }));
+  if (!cInit) { cInit = true; fitCanvas(true); }
+  else if (opts.center && state.sel && prevPos.has(state.sel.key)) {
+    const p = prevPos.get(state.sel.key);
+    csvg.transition().duration(dur(opts)).call(zoom.translateTo, p.y + 120, p.x);
+  }
+}
+function canvasClick(n) {
+  if (n.ghost) { state.focus = n; renderGhostPanel(n); syncUrl(); return; }
+  if (n.children.length || n.ghostNodes.length) state.open.has(n.key) ? state.open.delete(n.key) : state.open.add(n.key);
+  state.sel = n; state.focus = n; syncUrl(); renderPanel(); renderCanvas();
+}
+function fitCanvas(instant) {
+  // fit the laid-out positions (not the DOM box, which is mid-animation), plus room for labels
+  const ps = [...prevPos.values()], w = cStage.clientWidth, h = cStage.clientHeight;
+  if (!ps.length || !w) return;
+  const x0 = Math.min(...ps.map(p => p.y)) - 20, x1 = Math.max(...ps.map(p => p.y)) + 220;
+  const y0 = Math.min(...ps.map(p => p.x)) - 20, y1 = Math.max(...ps.map(p => p.x)) + 20;
+  const k = Math.min(1.1, 0.95 * Math.min(w / (x1 - x0), h / (y1 - y0)));
+  const tr = d3.zoomIdentity.translate(w / 2 - k * (x0 + x1) / 2, h / 2 - k * (y0 + y1) / 2).scale(k);
+  csvg.transition().duration(instant ? 0 : 400).call(zoom.transform, tr);
+}
+document.getElementById('c-fit').onclick = () => fitCanvas(false);
+document.getElementById('c-collapse').onclick = () => { state.open = new Set(['__root']); renderCanvas(); fitCanvas(false); };
+document.getElementById('c-all').onclick = () => {
+  state.open = new Set(['__root']);
+  byKey.forEach(n => { if (!n.ghost && (n.children.length || (state.delta && n.ghostNodes.length))) state.open.add(n.key); });
+  renderCanvas(); fitCanvas(false);
+};
+document.getElementById('c-changes').onclick = () => {
+  state.open = new Set(['__root']);
+  byKey.forEach(n => { if (!n.ghost && (n.subChanged && n.children.some(c => c.subChanged) || (state.delta && n.ghostNodes.length))) state.open.add(n.key); });
+  ancestors(state.sel || ROOT).forEach(a => state.open.add(a.key));
+  renderCanvas(); fitCanvas(false);
+};
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (state.view !== 'canvas') renderView({ instant: true }); }, 150); });
+
+/* ---- Table: every term (and, with a comparison, every retired term) as a sortable row ---- */
+const tStage = document.getElementById('table-stage'), tShow = document.getElementById('t-show'), tFilter = document.getElementById('t-filter');
+const described = n => !!(n.title || n.definition), labelled = n => !!n.rm;
+function tableOptions() {
+  const was = tShow.value;
+  tShow.innerHTML = `<option value="all">All terms (${all.length})</option>` +
+    `<option value="described">With a title or description (${all.filter(described).length})</option>` +
+    `<option value="untitled">Has RM type/subtype, no title or description (${all.filter(n => labelled(n) && !described(n)).length})</option>` +
+    (state.delta ? `<option value="changes">All changes (${CHANGES.length})</option>` +
+      Object.entries(KINDS).filter(([k]) => C[k]).map(([k, [t]]) => `<option value="${k}">${t} (${C[k]})</option>`).join('') : '');
+  tShow.value = [...tShow.options].some(o => o.value === was) ? was : 'all';
+}
+const pathText = p => p.replace('Interspersed_Repeat;Transposable_Element;', '').replace('Class_I_Retrotransposition', 'Class I').replace('Class_II_DNA_Transposition', 'Class II').split(';').join(' › ');
+const COLS = [['name', 'Term'], ['id', 'ID'], ['rm', 'RM type/subtype'], ['kinds', 'Change'], ['dfam', 'Dfam 4.0 families', 'r']];
+let tSort = { key: 'order', dir: 1 };
+function tableRows() {
+  const show = tShow.value, f = tFilter.value.trim().toLowerCase();
+  let rows = show === 'all' ? all.concat(state.delta ? all.concat([ROOT]).flatMap(n => n.ghostNodes) : [])
+    : show === 'described' ? all.filter(described) : show === 'untitled' ? all.filter(n => labelled(n) && !described(n))
+    : CHANGES.filter(c => show === 'changes' || c.kinds.includes(show)).map(c => c.n);
+  rows = rows.map(n => n.ghost
+    ? { n, name: n.name, parent: n.g.oldPath.split(';').slice(0, -1).join(';'), id: n.g.id, rm: n.g.rm || '', kinds: [n.g.kind], dfam: n.g.dfam, order: ORDER.get(n.key),
+        text: [n.name, n.g.id, n.g.rm].join(' ').toLowerCase() }
+    : { n, name: n.name, parent: n.parent ? n.parent.path : '', id: n.id, rm: n.rm || '', kinds: state.delta ? kindsOf.get(n.key) || [] : [], dfam: n.dfam, order: ORDER.get(n.key), text: n.text });
+  if (f) rows = rows.filter(r => r.text.includes(f) || pathText(r.parent).toLowerCase().includes(f));
+  const k = tSort.key, cmp = k === 'kinds' ? (a, b) => (Object.keys(KINDS).indexOf(a.kinds[0]) + 1 || 99) - (Object.keys(KINDS).indexOf(b.kinds[0]) + 1 || 99)
+    : typeof rows[0]?.[k] === 'number' ? (a, b) => a[k] - b[k] : (a, b) => String(a[k]).localeCompare(String(b[k]), 'en', { numeric: true });
+  return rows.sort((a, b) => tSort.dir * cmp(a, b) || a.order - b.order);
+}
+function renderTable(opts = {}) {
+  const rows = tableRows();
+  const cols = state.delta ? COLS : COLS.filter(c => c[0] !== 'kinds');
+  const lab = r => {
+    if (r.n.ghost) return r.rm ? `<code>${esc(r.rm)}</code>` : '';
+    if (r.kinds.includes('label')) return `<code>${esc(r.n.oldRm || 'none')}</code> → <code>${esc(r.n.rm || 'none')}</code>`;
+    return r.rm ? `<code>${esc(r.rm)}</code>` : '<span class="hint">none</span>';
+  };
+  const chg = r => {
+    const b = r.kinds.map(k => badge(k, k === 'renamed' ? 'Renamed from ' + r.n.oldName : k === 'merged' ? 'Merged into ' + byId.get(r.n.g.into).name : null)).join('');
+    return `<span class="badges">${b}</span>${!r.n.ghost && r.kinds.includes('moved') ? `<span class="tp">was under ${esc(pathText(r.n.oldPath.split(';').slice(0, -1).join(';')))}</span>` : ''}`;
+  };
+  tStage.innerHTML = `<table><thead><tr>${cols.map(([k, t, c]) => `<th class="${c || ''}" ${tSort.key === k ? `aria-sort="${tSort.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button data-k="${k}">${t}${tSort.key === k ? (tSort.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map((r, i) => `<tr data-i="${i}" class="${r.n.ghost ? 'gh' : ''}${r.n === state.sel && !(state.focus && state.focus.ghost) || r.n === state.focus ? ' sel' : ''}">
+      <td><span class="tn">${esc(r.name)}</span>${(r.n.ghost ? r.n.g : r.n).title ? `<span class="tt">${esc((r.n.ghost ? r.n.g : r.n).title)}</span>` : ''}<span class="tp">${esc(pathText(r.parent)) || 'top level'}</span></td>
+      <td><code>${esc(r.id)}</code>${r.n.ghost ? '<span class="tp">retired</span>' : r.n.provisional ? '<span class="tp">provisional</span>' : ''}</td>
+      <td>${lab(r)}</td>${state.delta ? `<td>${chg(r)}</td>` : ''}
+      <td class="r num">${r.n.ghost ? `<span class="hint" title="These families go to the surviving term">${fmt(r.dfam)}</span>` : fmt(r.dfam)}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('t-count').textContent = `${rows.length} row${rows.length === 1 ? '' : 's'}` + (tSort.key !== 'order' ? '' : ', in tree order');
+  tStage.querySelectorAll('th button').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (tSort.key !== k) tSort = { key: k, dir: k === 'dfam' ? -1 : 1 };
+    else if (tSort.dir === (k === 'dfam' ? -1 : 1)) tSort.dir *= -1;
+    else tSort = { key: 'order', dir: 1 };  // third click: back to tree order
+    renderTable();
+  });
+  const tb = tStage.querySelector('tbody');
+  tb.onclick = e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; select(rows[+tr.dataset.i].n, { quiet: true }); tb.querySelectorAll('tr.sel').forEach(x => x.classList.remove('sel')); tr.classList.add('sel'); };
+  tb.ondblclick = e => { const tr = e.target.closest('tr[data-i]'); if (tr) setView('focus'); };
+  if (opts.center) { const s = tb.querySelector('tr.sel'); if (s) s.scrollIntoView({ block: 'center' }); }
+}
+tShow.onchange = () => renderTable();
+tFilter.oninput = () => renderTable();
+
+/* ---------- search ---------- */
+const q = document.getElementById('q'), sugg = document.getElementById('sugg');
+let hits = [], hi = 0;
+function suggest() {
+  const s = q.value.trim().toLowerCase();
+  if (!s) { sugg.hidden = true; return; }
+  hits = all.filter(n => n.text.includes(s))
+    .sort((a, b) => (b.name.toLowerCase().startsWith(s) - a.name.toLowerCase().startsWith(s)) || a.depth - b.depth).slice(0, 14);
+  hi = 0;
+  sugg.innerHTML = hits.length ? hits.map((n, i) => `<li role="option" id="o${i}" aria-selected="${i === hi}" data-i="${i}"><span>${esc(n.name)}</span><span class="p">${esc(n.rm || '')} ${esc(short(n.parent.path || ''))}</span></li>`).join('')
+    : '<li class="p" aria-disabled="true">No term matches</li>';
+  sugg.hidden = false;
+}
+function pick(i) { const n = hits[i]; if (!n) return; sugg.hidden = true; q.value = n.name; select(n, { center: true }); }
+q.addEventListener('input', suggest);
+q.addEventListener('keydown', e => {
+  if (sugg.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+    sugg.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', i === hi));
+  } else if (e.key === 'Enter') { e.preventDefault(); pick(hi); }
+  else if (e.key === 'Escape') sugg.hidden = true;
+});
+sugg.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+q.addEventListener('blur', () => setTimeout(() => sugg.hidden = true, 120));
+
+/* ---------- start: ?v=<version>&vs=<compare with>#DFC-0000123 ---------- */
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setView(b.dataset.v));
+const fromHash = () => { const m = /^#DFC-(\d+)$/.exec(location.hash); return m ? 'DFC:' + m[1] : null; };
+(function start() {
+  const p = new URLSearchParams(location.search);
+  const v = VER.has(p.get('v')) ? p.get('v') : DATA.start;
+  verSel.value = v;
+  cmpOptions(v, p.has('vs') ? p.get('vs') : undefined);
+  const h = fromHash();
+  if (h) state.sel = { id: h };
+  switchTo(v, cmpSel.value);
+})();
+addEventListener('hashchange', () => { const id = fromHash(); const n = id && (byId.get(id) || byKey.get('ghost:' + id)); if (n && n !== state.sel) select(n, { center: true }); });
+</script>
+</html>
