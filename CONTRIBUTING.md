@@ -1,5 +1,11 @@
 # Changing the classification
 
+Most changes now come through the editor page on the classification site:
+a curator makes the edits there, submits them as a pull request, and a
+workflow applies them when a maintainer merges it.
+`docs/maintaining.md` describes that workflow. This file covers changing
+the files by hand, which is still how to do anything the editor cannot.
+
 `main` always holds the version being prepared. A release is a tag on
 `main`, such as `v2.0.0`. Nothing reaches `main` except through a pull
 request that passes validation.

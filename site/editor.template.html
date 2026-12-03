@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propose changes · Dfam classification</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!-- Built by scripts/build_site.py into build/site/edit/index.html, with the same DATA as the explorer. Edit this template.
+     Everything happens in the browser: edits are replayed on the chosen version, checked against the ontology's rules,
+     kept in localStorage, and handed to GitHub as a change file (a pull request made on github.com). No server. -->
+<style>
+/* Layout: toolbar (base version, search, review button) over a two-pane workspace: the tree outline on the left,
+   the selected term's editing panel on the right (stacked below on phones). Colours follow the explorer. */
+:root {
+  --bg: #f5f7f6; --surface: #ffffff; --fg: #16201d; --muted: #5b6964; --faint: #8a9792; --line: #d4dbd8; --hover: #eaf0ed;
+  --sel: #0d6b5e; --sel-bg: #dcefea; --err: #b8302f; --err-bg: #fbe2e2;
+  --new: #008300; --new-bg: #ddf0dd; --renamed: #2a78d6; --renamed-bg: #dfeafa;
+  --moved: #6250d6; --moved-bg: #e7e4f9; --label: #eda100; --label-bg: #fbefd2;
+  --text: #1baf7a; --text-bg: #d9f3ea; --gone: #e34948; --gone-bg: #fbe2e2; --gone-ink: #b8302f;
+  --draft: #b4470f; --draft-bg: #fbe5d6;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111816; --surface: #19211f; --fg: #e3eae7; --muted: #95a39e; --faint: #6f7d78; --line: #2e3936; --hover: #212b28;
+  --sel: #5fcfbd; --sel-bg: #173a35; --err: #ee8f8f; --err-bg: #3f1d1d;
+  --new: #0ca30c; --new-bg: #13301a; --renamed: #3987e5; --renamed-bg: #172b47;
+  --moved: #9085e9; --moved-bg: #2a2648; --label: #c98500; --label-bg: #3a2c0c;
+  --text: #199e70; --text-bg: #10332a; --gone: #e66767; --gone-bg: #3f1d1d; --gone-ink: #ee8f8f;
+  --draft: #f59a62; --draft-bg: #42230f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111816; --surface: #19211f; --fg: #e3eae7; --muted: #95a39e; --faint: #6f7d78; --line: #2e3936; --hover: #212b28;
+  --sel: #5fcfbd; --sel-bg: #173a35; --err: #ee8f8f; --err-bg: #3f1d1d;
+  --new: #0ca30c; --new-bg: #13301a; --renamed: #3987e5; --renamed-bg: #172b47;
+  --moved: #9085e9; --moved-bg: #2a2648; --label: #c98500; --label-bg: #3a2c0c;
+  --text: #199e70; --text-bg: #10332a; --gone: #e66767; --gone-bg: #3f1d1d; --gone-ink: #ee8f8f;
+  --draft: #f59a62; --draft-bg: #42230f; color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--sans);
+  padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+h1 { font: 600 22px/1.2 var(--sans); margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 4px 0 0; max-width: 95ch; }
+header nav { display: flex; gap: 14px; font-size: 13px; }
+a { color: var(--sel); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+code { font: 12px var(--mono); }
+.banner { border-left: 3px solid var(--draft); background: var(--draft-bg); padding: 8px 12px; border-radius: 0 7px 7px 0; font-size: 13.5px; max-width: 120ch; }
+.banner[hidden] { display: none; }
+.banner ul { margin: 4px 0 0; padding-left: 18px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.pick { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; color: var(--muted); }
+.search { position: relative; flex: 1 1 260px; min-width: 0; }
+input[type=text], input[type=search], input[type=url], textarea, select {
+  font: inherit; font-size: 13.5px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; box-sizing: border-box; max-width: 100%; }
+.search input { width: 100%; }
+textarea { width: 100%; min-height: 70px; resize: vertical; }
+.sugg { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 6px 20px rgb(0 0 0 / .12); max-height: 320px; overflow-y: auto; }
+.sugg li, .picklist li { padding: 5px 8px; border-radius: 5px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.sugg li[aria-selected="true"], .sugg li:hover, .picklist li:hover, .picklist li[aria-selected="true"] { background: var(--hover); }
+.p { color: var(--faint); font: 11.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.btn { padding: 6px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-size: 13px; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--sel); border-color: var(--sel); color: var(--surface); font-weight: 500; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { color: var(--err); }
+.btn:disabled { opacity: .5; cursor: default; }
+a.btn { text-decoration: none; display: inline-block; }
+.link { border: 0; background: none; padding: 0; color: var(--sel); text-decoration: underline; font-size: inherit; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+.view { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; min-width: 0; }
+.viewbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.legend span { display: inline-flex; gap: 5px; align-items: center; }
+.legend i, .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }
+.tree { height: 660px; overflow: auto; padding: 6px 4px 12px; }
+.tree ul { list-style: none; margin: 0; padding-left: 18px; }
+.tree > ul { padding-left: 0; }
+.row { display: flex; align-items: center; gap: 4px; border-radius: 5px; padding: 1px 4px; white-space: nowrap; }
+.row:hover { background: var(--hover); }
+.row.sel { background: var(--sel-bg); }
+.tw { border: 0; background: none; width: 20px; height: 22px; padding: 0; color: var(--faint); font-size: 11px; flex: none; }
+.tw[disabled] { visibility: hidden; }
+.nm { border: 0; background: none; padding: 1px 2px; text-align: left; font-size: 13.5px; }
+.row.sel .nm { font-weight: 600; }
+.row .rm { font: 11.5px var(--mono); color: var(--faint); }
+.row.ghost .nm { color: var(--gone-ink); text-decoration: line-through; }
+.row .dots { display: inline-flex; gap: 3px; margin-left: 2px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: max(12px, env(safe-area-inset-top, 0px)); max-height: calc(100vh - 24px); overflow-y: auto; min-width: 0; }
+.panel h2 { font: 600 18px/1.25 var(--sans); margin: 0; overflow-wrap: anywhere; }
+.panel h3 { font: 600 12px/1.4 var(--sans); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin: 2px 0 0; }
+.crumbs { font: 12px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.crumbs button { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.badge { font: 500 11px/1.6 var(--sans); padding: 0 7px; border-radius: 4px; background: var(--cb); display: inline-flex; gap: 5px; align-items: center; }
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.fld { display: flex; flex-direction: column; gap: 3px; }
+.fld > label, .cap { font: 600 11px/1.4 var(--sans); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+.fld input[type=text], .fld input[type=url] { width: 100%; }
+.fld.changed input, .fld.changed textarea { border-color: var(--text); box-shadow: inset 3px 0 0 var(--text); }
+.was { font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+.was s { text-decoration-color: var(--gone-ink); }
+.hint { color: var(--faint); font-size: 12px; }
+.err { color: var(--err); background: var(--err-bg); font-size: 12.5px; padding: 4px 8px; border-radius: 5px; }
+.err:empty { display: none; }
+dl.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.items { list-style: none; margin: 0; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+.items li { display: flex; gap: 6px; align-items: baseline; }
+.items li .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.items li.pending { color: var(--text); }
+.items li.pending::after { content: 'pending'; font-size: 11px; color: var(--faint); }
+.items li.removed .grow { text-decoration: line-through; color: var(--gone-ink); }
+.x { border: 0; background: none; color: var(--faint); padding: 0 4px; font-size: 14px; line-height: 1; }
+.x:hover { color: var(--err); }
+.addrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.addrow input { flex: 1 1 140px; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+.note { border-left: 3px solid var(--line); padding: 2px 10px; font-size: 13px; color: var(--muted); }
+
+dialog { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); padding: 0; width: min(680px, calc(100vw - 24px)); max-height: calc(100vh - 40px); box-shadow: 0 16px 48px rgb(0 0 0 / .25); }
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+.dlg { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; }
+.dlg h2 { font: 600 18px/1.3 var(--sans); margin: 0; }
+.dlg p { margin: 0; }
+.dlg .foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-top: 4px; }
+.picklist { list-style: none; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: 7px; max-height: 300px; overflow-y: auto; }
+.changes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 300px; overflow-y: auto; border: 1px solid var(--line); border-radius: 7px; }
+.changes li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; font-size: 13px; }
+.changes li + li { border-top: 1px solid var(--line); }
+.changes .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.changes .why { display: block; color: var(--muted); font-size: 12px; }
+.level { font-size: 13px; }
+.level b { text-transform: capitalize; }
+pre.file { font: 11.5px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; overflow: auto; max-height: 220px; margin: 6px 0 0; white-space: pre; }
+ol.steps { margin: 0; padding-left: 20px; font-size: 13.5px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; box-shadow: 0 6px 20px rgb(0 0 0 / .2); max-width: min(90vw, 640px); z-index: 50; }
+.toast[hidden] { display: none; }
+footer { color: var(--faint); font-size: 12px; }
+
+@media (max-width: 900px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; max-height: none; }
+  .tree { height: 460px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Propose changes to the Dfam classification</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <nav><a href="../" id="explorer-link">Explorer</a><a id="repo" target="_blank" rel="noopener">Repository ↗</a></nav>
+  </header>
+  <div class="banner" id="proto"><b>Prototype.</b> Submitting opens GitHub with your change file filled in, so you can make a pull request.
+    A check on the pull request says whether your edits apply; when a maintainer merges it, they are applied to the classification.</div>
+  <div class="banner" id="notice" hidden></div>
+
+  <div class="bar">
+    <label class="pick">Edit <select id="ver"></select></label>
+    <div class="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Find a term by name, RM type/subtype, DFC ID or synonym" aria-label="Find a term" aria-controls="sugg" aria-autocomplete="list">
+      <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+    </div>
+    <button class="btn primary" id="review">Review and submit</button>
+  </div>
+
+  <div class="work">
+    <section class="view" aria-label="Classification tree">
+      <div class="viewbar">
+        <button class="btn" id="open-changed">Open changed branches</button>
+        <button class="btn" id="collapse">Collapse</button>
+        <span class="legend" id="legend"></span>
+      </div>
+      <div class="tree" id="tree"></div>
+    </section>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <footer id="footer"></footer>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => (n || 0).toLocaleString('en-US');
+const clean = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').trim();
+const $ = id => document.getElementById(id);
+const VERSIONS = DATA.versions, VER = new Map(VERSIONS.map(v => [v.key, v]));
+const vname = v => v.kind === 'release' ? v.version : v.key.endsWith('-unreleased') ? `${v.version} + unreleased changes` : `${v.version} draft`;
+$('repo').href = DATA.repo;
+
+// change kinds, coloured as in the explorer
+const KINDS = { new: ['New', 'new'], moved: ['Moved', 'moved'], renamed: ['Renamed', 'renamed'], label: ['RM type/subtype', 'label'],
+  text: ['Details edited', 'text'], gone: ['Retired or merged', 'gone'] };
+const badge = (k, t) => `<span class="badge" style="--c:var(--${KINDS[k][1]});--cb:var(--${KINDS[k][1]}-bg)">${esc(t || KINDS[k][0])}</span>`;
+const dot = k => `<i class="dot" style="--c:var(--${KINDS[k][1]})" title="${esc(KINDS[k][0])}"></i>`;
+const TEXT = { title: 'Title', definition: 'Description', hyperlink: 'Hyperlink' };
+const SCOPES = ['exact', 'narrow', 'broad', 'related'];
+const SOURCES = ['Wicker', 'Curcio-Derbyshire', 'Piegu'];
+const LABEL_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]*$/;
+const RM_RE = /^[A-Za-z][A-Za-z0-9_-]*(\/[A-Za-z0-9][A-Za-z0-9_.-]*)?$/;
+
+/* ---------- the chosen version, as the starting point every edit is replayed on ---------- */
+let V, BASE, BASEMAP;
+function baseOf(v) {
+  const ts = v.terms.map((r, i) => {
+    const t = Object.fromEntries(DATA.fields.map((f, j) => [f, r[j]]));
+    return { id: t.id, label: t.label, parent: t.parent, rm: t.rm_type ? t.rm_type + (t.rm_subtype ? '/' + t.rm_subtype : '') : '',
+      title: t.title, definition: t.definition, hyperlink: t.hyperlink, comment: t.comment, active: t.status !== 'obsolete',
+      row: i, syn: [], maps: [] };
+  });
+  const by = new Map(ts.map(t => [t.id, t]));
+  v.synonyms.forEach(([id, s, sc]) => by.get(id)?.syn.push([s, sc]));
+  v.mappings.forEach(([id, p, l, src]) => by.get(id)?.maps.push([p.replace(/^skos:/, ''), l, src]));
+  return ts;
+}
+
+/* ---------- applying one edit: check it against the rules, change the working copy, and write its change-file rows ---------- */
+const children = (W, id) => { const out = []; W.by.forEach(t => { if (t.active && t.parent === id) out.push(t); }); return out; };
+const isUnder = (W, id, anc) => { for (let t = W.by.get(id), g = 0; t && g < 80; t = W.by.get(t.parent), g++) if (t.id === anc) return true; return false; };
+const ref = (W, id) => { if (!id) return '(top level)'; const t = W.by.get(id); return t.isNew ? `new ${t.label}` : `${t.id} (${t.label})`; };
+const nameOf = (W, id) => id ? W.by.get(id).label : 'the top level';
+const tid = t => t.isNew ? '' : t.id;
+const fams = id => DATA.counts[id] || 0;
+
+function labelErr(W, label, parent, self) {
+  if (!label) return 'A name is needed.';
+  if (!LABEL_RE.test(label)) return 'Use letters, digits and - _ . only, with no spaces (as in DDE_Transposase or Tc2-group).';
+  const dup = children(W, parent).find(t => t.id !== self && t.label.toLowerCase() === label.toLowerCase());
+  if (dup) return `${nameOf(W, parent)} already has a subterm called ${dup.label}.`;
+  return null;
+}
+function rmErr(W, rm, self) {
+  if (!rm) return null;
+  if (!RM_RE.test(rm)) return 'Write it as Type/Subtype (DNA/hAT-Charlie) or a Type alone (LINE), with no spaces.';
+  let dup = null; W.by.forEach(t => { if (t.active && t.id !== self && t.rm.toLowerCase() === rm.toLowerCase()) dup = t; });
+  return dup ? `${dup.label} already uses ${dup.rm}. Each RepeatMasker type/subtype belongs to one term.` : null;
+}
+
+function applyOp(W, op) {
+  const t = op.id ? W.by.get(op.id) : null;
+  if (op.k !== 'add') {
+    if (!t) return { err: 'The term is no longer there.' };
+    if (!t.active) return { err: `${t.label} is retired.` };
+  }
+  const mark = (x, k) => x.marks.add(k);
+  // a change-file row: action, term, label, proposal, rm_before, rm_after, note, before, after
+  const R = (action, x, proposal, rmb = '', rma = '', before = '', after = '') => [action, tid(x), x.label, proposal, rmb, rma, clean(op.note), before, after];
+  let e;
+  switch (op.k) {
+    case 'add': {
+      const p = op.parent ? W.by.get(op.parent) : null;
+      if (op.parent && (!p || !p.active)) return { err: 'Its parent is no longer there.' };
+      if ((e = labelErr(W, op.label, op.parent, null) || rmErr(W, op.rm, null))) return { err: e };
+      for (const x of W.by.values()) if (x.isNew && x.label === op.label) return { err: `Another new term is already called ${op.label}.` };
+      const x = { id: op.id, label: op.label, parent: op.parent, rm: op.rm, title: '', definition: '', hyperlink: '', comment: '',
+        active: true, isNew: true, row: 1e6 + W.by.size, syn: [], maps: [], marks: new Set(['new']) };
+      W.by.set(op.id, x);
+      return { level: 'minor', rows: [R('add', x, `parent ${ref(W, op.parent)}`, '', op.rm)],
+        text: `Add <b>${esc(op.label)}</b> under ${esc(nameOf(W, op.parent))}` + (op.rm ? ` with RM type/subtype <code>${esc(op.rm)}</code>` : ', as a grouping') };
+    }
+    case 'move': {
+      if (op.parent && !W.by.get(op.parent)?.active) return { err: 'The new parent is no longer there.' };
+      if (op.parent === t.parent) return { err: `${t.label} is already there.` };
+      if (op.parent && isUnder(W, op.parent, t.id)) return { err: `${t.label} cannot move under itself or one of its subterms.` };
+      if ((e = labelErr(W, t.label, op.parent, t.id))) return { err: e };
+      const row = R('move', t, `parent ${ref(W, t.parent)} -> ${ref(W, op.parent)}`, t.rm, t.rm), from = nameOf(W, t.parent);
+      t.parent = op.parent; mark(t, 'moved');
+      return { level: 'minor', rows: [row], text: `Move <b>${esc(t.label)}</b> from ${esc(from)} to ${esc(nameOf(W, op.parent))}` };
+    }
+    case 'rename': {
+      if (op.label === t.label) return { err: 'That is its name already.' };
+      if ((e = labelErr(W, op.label, t.parent, t.id))) return { err: e };
+      const old = t.label, rows = [R('rename', { ...t, label: op.label }, `label ${old} -> ${op.label}`, t.rm, t.rm)];
+      t.label = op.label; mark(t, 'renamed');
+      if (!t.syn.some(s => s[0].toLowerCase() === old.toLowerCase())) {
+        rows.push(['synonym', t.id, t.label, `exact synonym: ${old}`, '', '', '', '', '']);
+        t.syn.push([old, 'exact']);
+      }
+      return { level: 'minor', rows, text: `Rename <b>${esc(old)}</b> to <b>${esc(op.label)}</b> (the old name stays as a synonym)` };
+    }
+    case 'relabel': {
+      if (op.rm === t.rm) return { err: 'That is its RM type/subtype already.' };
+      if ((e = rmErr(W, op.rm, t.id))) return { err: e };
+      const before = t.rm, row = R('relabel', t, `rm ${before || '(none)'} -> ${op.rm || '(none)'}`, before, op.rm);
+      t.rm = op.rm; mark(t, 'label');
+      return { level: before ? 'major' : 'minor', rows: [row],
+        text: `Change the RM type/subtype of <b>${esc(t.label)}</b> from <code>${esc(before || 'none')}</code> to <code>${esc(op.rm || 'none')}</code>` };
+    }
+    case 'text': {
+      if (op.field === 'hyperlink' && op.value && !/^https:\/\/\S+$/.test(op.value)) return { err: 'A link must start with https:// and have no spaces.' };
+      const row = R('text', t, op.field, '', '', t[op.field] || '', op.value);
+      t[op.field] = op.value; mark(t, 'text');
+      return { level: 'patch', rows: [row], text: `${TEXT[op.field]} of <b>${esc(t.label)}</b>: ${op.value ? '“' + esc(op.value) + '”' : 'removed'}` };
+    }
+    case 'synonym': {
+      if (!op.name) return { err: 'Type the synonym first.' };
+      if (op.name.toLowerCase() === t.label.toLowerCase() || t.syn.some(s => s[0].toLowerCase() === op.name.toLowerCase()))
+        return { err: `${t.label} already has ${op.name}.` };
+      const row = R('synonym', t, `${op.scope} synonym: ${op.name}`);
+      t.syn.push([op.name, op.scope, true]); mark(t, 'text');
+      return { level: 'minor', rows: [row], text: `Add ${op.scope} synonym <b>${esc(op.name)}</b> to <b>${esc(t.label)}</b>` };
+    }
+    case 'mapadd': {
+      if (!op.label) return { err: 'Type the class name in that system first.' };
+      if (t.maps.some(m => m[1] === op.label && m[2] === op.src)) return { err: `${t.label} already maps to ${op.src} ${op.label}.` };
+      const row = R('mapping', t, `add ${op.pred} ${op.src}: ${op.label}`);
+      t.maps.push([op.pred, op.label, op.src, 'new']); mark(t, 'text');
+      return { level: 'minor', rows: [row], text: `Map <b>${esc(t.label)}</b> to ${esc(op.src)} <code>${esc(op.label)}</code> (${esc(op.pred)})` };
+    }
+    case 'mapdel': {
+      const m = t.maps.find(m => m[1] === op.label && m[2] === op.src && !m[3]);
+      if (!m) return { err: 'That mapping is no longer there.' };
+      const row = R('mapping', t, `remove ${m[0]} ${op.src}: ${op.label}`);
+      m[3] = 'removed'; mark(t, 'text');
+      return { level: 'minor', rows: [row], text: `Remove the ${esc(op.src)} mapping <code>${esc(op.label)}</code> from <b>${esc(t.label)}</b>` };
+    }
+    case 'merge':
+    case 'retire': {
+      if (t.isNew) return { err: 'A term added in these changes is removed, not retired.' };
+      const kids = children(W, t.id);
+      if (kids.length) return { err: `${t.label} still has ${kids.length} subterm${kids.length > 1 ? 's' : ''}. Move ${kids.length > 1 ? 'them' : 'it'} first.` };
+      const to = W.by.get(op.to);
+      if (!to || !to.active || to.id === t.id) return { err: 'Pick another term that is still active.' };
+      if (op.k === 'merge' && t.rm && !to.rm) return { err: `${to.label} is a grouping (no RM type/subtype), so it cannot take ${t.label}'s families.` };
+      const rows = [op.k === 'merge' ? R('merge', t, `replaced_by ${ref(W, to.id)}`, t.rm, to.rm) : R('retire', t, `consider ${ref(W, to.id)}`, t.rm, '')];
+      if (op.k === 'merge' && op.syn && !to.syn.some(s => s[0].toLowerCase() === t.label.toLowerCase())) {
+        rows.push(['synonym', tid(to), to.label, `${op.syn} synonym: ${t.label}`, '', '', '', '', '']);
+        to.syn.push([t.label, op.syn, true]); mark(to, 'text');
+      }
+      t.active = false; t.fate = { k: op.k, to: to.id }; mark(t, 'gone');
+      const n = fams(t.id);
+      return { level: 'major', rows, text: op.k === 'merge'
+        ? `Merge <b>${esc(t.label)}</b> into <b>${esc(to.label)}</b>` + (n ? ` (its ${fmt(n)} Dfam 4.0 families follow)` : '')
+        : `Retire <b>${esc(t.label)}</b>; point readers to <b>${esc(to.label)}</b>` + (n ? ` (${fmt(n)} Dfam 4.0 families need a new term)` : '') };
+    }
+  }
+  return { err: 'Unknown edit.' };
+}
+
+// every edit, replayed in order on a fresh copy of the version; an edit that no longer fits is dropped with the reason
+function replay(list) {
+  const W = { by: new Map(structuredClone(BASE).map(t => [t.id, Object.assign(t, { marks: new Set() })])) };
+  const kept = [], dropped = [], done = [];
+  for (const op of list) {
+    const r = applyOp(W, op);
+    if (r.err) dropped.push({ op, err: r.err }); else { kept.push(op); done.push({ op, ...r }); }
+  }
+  return { W, kept, dropped, done };
+}
+
+/* ---------- the edit list, kept in this browser ---------- */
+let ops = [], seq = 0, cur = null, storageOK = true;
+const state = { sel: '', open: new Set(), ghostSel: null };
+const KEY = () => 'dfc-editor:' + V.key;
+function save() {
+  try { localStorage.setItem(KEY(), JSON.stringify({ commit: V.commit, ops, seq })); } catch (e) { storageOK = false; }
+}
+function loadSaved() {
+  ops = []; seq = 0;
+  let s = null; try { s = JSON.parse(localStorage.getItem(KEY()) || 'null'); } catch (e) { storageOK = false; }
+  if (!s) return [];
+  seq = s.seq || 0;
+  const r = replay(s.ops || []);
+  ops = r.kept;
+  const notes = [];
+  if (s.commit !== V.commit) notes.push(`${vname(V)} has changed since you started (commit ${esc(s.commit)} then, ${esc(V.commit)} now). Your edits were replayed on the new version.`);
+  return notes.concat(r.dropped.map(d => `Dropped an edit that no longer fits: ${esc(d.err)}`));
+}
+const who = { get() { try { return JSON.parse(localStorage.getItem('dfc-editor:who') || '{}'); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem('dfc-editor:who', JSON.stringify(v)); } catch (e) {} } };
+
+// add edits, folding them into earlier ones where they touch the same thing; returns an error message or null
+function commit(newOps) {
+  let next = ops.slice();
+  for (const op of [].concat(newOps)) {
+    const t = cur.W.by.get(op.id), add = next.find(o => o.k === 'add' && o.id === op.id);
+    if (add && (op.k === 'rename' || op.k === 'relabel')) {          // a new term: change its add instead
+      next = next.map(o => o === add ? { ...o, ...(op.k === 'rename' ? { label: op.label } : { rm: op.rm }) } : o);
+      continue;
+    }
+    if (['move', 'rename', 'relabel', 'text'].includes(op.k)) {
+      const b = BASEMAP.get(op.id);
+      const orig = op.k === 'move' ? (add ? add.parent : b.parent) : op.k === 'rename' ? b.label : op.k === 'relabel' ? b.rm : (b ? b[op.field] : '');
+      const val = op.k === 'move' ? op.parent : op.k === 'rename' ? op.label : op.k === 'relabel' ? op.rm : op.value;
+      next = next.filter(o => !(o.k === op.k && o.id === op.id && (op.k !== 'text' || o.field === op.field)));
+      if (val !== orig) next.push(op);
+      continue;
+    }
+    if (op.k === 'mapdel') {                                          // removing a mapping added here: drop the addition
+      const i = next.findIndex(o => o.k === 'mapadd' && o.id === op.id && o.src === op.src && o.label === op.label);
+      if (i >= 0) { next.splice(i, 1); continue; }
+    }
+    next.push(op);
+  }
+  const r = replay(next);
+  if (r.dropped.length) return r.dropped[0].err;
+  ops = r.kept; cur = r; save(); render();
+  return null;
+}
+// remove one edit; edits that depended on it go too
+function uncommit(list) {
+  const drop = new Set([].concat(list));
+  const r = replay(ops.filter(o => !drop.has(o)));
+  ops = r.kept; cur = r; save(); render();
+  if (r.dropped.length) toast(`Also removed ${r.dropped.length} edit${r.dropped.length > 1 ? 's' : ''} that depended on it.`);
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  const a = document.activeElement?.dataset?.f;
+  renderTree(); renderPanel(); renderBar();
+  if (a) $('panel').querySelector(`[data-f="${a}"]`)?.focus();
+}
+function kidsWithGhosts(id) {
+  const out = []; cur.W.by.forEach(t => { if (t.parent === id && (t.active || t.fate)) out.push(t); });
+  return out.sort((a, b) => a.row - b.row);
+}
+function renderTree() {
+  const sel = state.sel;
+  const li = t => {
+    const ks = kidsWithGhosts(t.id), open = state.open.has(t.id);
+    const marks = [...t.marks].filter(k => KINDS[k]);
+    return `<li><div class="row${t.id === sel ? ' sel' : ''}${t.active ? '' : ' ghost'}" data-id="${esc(t.id)}">` +
+      `<button class="tw" data-tw="${esc(t.id)}" ${ks.length ? `aria-expanded="${open}" aria-label="${open ? 'Close' : 'Open'} ${esc(t.label)}"` : 'disabled'}>${open ? '▾' : '▸'}</button>` +
+      `<button class="nm" data-id="${esc(t.id)}">${esc(t.label)}</button>` +
+      (t.rm ? `<span class="rm">${esc(t.rm)}</span>` : '') +
+      (marks.length ? `<span class="dots">${marks.map(dot).join('')}</span>` : '') +
+      `</div>${ks.length && open ? `<ul>${ks.map(li).join('')}</ul>` : ''}</li>`;
+  };
+  const top = kidsWithGhosts('');
+  $('tree').innerHTML = `<ul>${top.map(li).join('')}</ul>`;
+  const n = {}; cur.W.by.forEach(t => t.marks.forEach(k => n[k] = (n[k] || 0) + 1));
+  $('legend').innerHTML = Object.keys(KINDS).filter(k => n[k]).map(k => `<span style="--c:var(--${KINDS[k][1]})"><i></i>${KINDS[k][0]} ${n[k]}</span>`).join('') ||
+    '<span>Select a term to edit it.</span>';
+}
+$('tree').addEventListener('click', e => {
+  const tw = e.target.closest('[data-tw]'), nm = e.target.closest('.nm');
+  if (tw) { const id = tw.dataset.tw; state.open.has(id) ? state.open.delete(id) : state.open.add(id); renderTree(); return; }
+  if (nm) select(nm.dataset.id);
+});
+$('open-changed').onclick = () => { cur.W.by.forEach(t => { if (t.marks.size) openTo(t.id); }); renderTree(); };
+$('collapse').onclick = () => { state.open.clear(); renderTree(); };
+function openTo(id) { for (let t = cur.W.by.get(cur.W.by.get(id)?.parent), g = 0; t && g < 80; t = cur.W.by.get(t.parent), g++) state.open.add(t.id); }
+function select(id) {
+  state.sel = id || ''; if (id) openTo(id);
+  try { history.replaceState(null, '', location.pathname + location.search + (id && !id.startsWith('new:') ? '#' + id.replace(':', '-') : '')); } catch (e) {}
+  renderTree(); renderPanel();
+  document.querySelector('.row.sel')?.scrollIntoView({ block: 'nearest' });
+}
+
+function renderBar() {
+  const n = ops.length, lvl = levelOf(cur.done);
+  $('review').textContent = n ? `Review and submit (${n})` : 'Review and submit';
+  $('review').disabled = !n;
+  $('lede').innerHTML = `Editing ${esc(vname(V))}, from ${V.kind === 'release' ? `tag <code>${esc(V.ref)}</code>` : `branch <code>${esc(V.ref)}</code>`}, commit <code>${esc(V.commit)}</code>. ` +
+    `Your edits stay in this browser${storageOK ? '' : ' only until you close it (it is not keeping them, so download them before closing)'} until you submit them. ` +
+    `Nothing changes in the classification until a maintainer accepts your pull request.` + (n ? ` <b>${n} edit${n > 1 ? 's' : ''}, a ${lvl} change.</b>` : '');
+}
+const LEVELS = ['patch', 'minor', 'major'];
+const levelOf = done => done.reduce((a, d) => LEVELS.indexOf(d.level) > LEVELS.indexOf(a) ? d.level : a, 'patch');
+
+/* ---------- the editing panel ---------- */
+function crumbs(t) {
+  const a = []; for (let p = cur.W.by.get(t.parent), g = 0; p && g < 80; p = cur.W.by.get(p.parent), g++) a.unshift(p);
+  return `<div class="crumbs"><button data-go="">All classes</button>${a.map(p => ` › <button data-go="${esc(p.id)}">${esc(p.label)}</button>`).join('')}</div>`;
+}
+const opsFor = (id, k, field) => ops.filter(o => o.id === id && o.k === k && (field === undefined || o.field === field));
+function field(t, f, label, kind, hint) {
+  const b = BASEMAP.get(t.id), changed = b && (f === 'label' ? t.label !== b.label : f === 'rm' ? t.rm !== b.rm : t[f] !== b[f]);
+  const v = f === 'label' ? t.label : f === 'rm' ? t.rm : t[f] || '';
+  const was = changed ? (f === 'label' ? b.label : f === 'rm' ? b.rm : b[f]) : null;
+  const input = kind === 'area' ? `<textarea id="f-${f}" data-f="${f}">${esc(v)}</textarea>`
+    : `<input type="${kind === 'url' ? 'url' : 'text'}" id="f-${f}" data-f="${f}" value="${esc(v)}" spellcheck="${f === 'title' || f === 'definition'}">`;
+  return `<div class="fld${changed ? ' changed' : ''}"><label for="f-${f}">${label}</label>${input}` +
+    (hint ? `<span class="hint">${hint}</span>` : '') +
+    (changed ? `<span class="was">was: ${was ? `<s>${esc(was)}</s>` : 'empty'} · <button class="link" data-undo="${f}">undo</button></span>` : '') +
+    `<div class="err" id="e-${f}"></div></div>`;
+}
+function renderPanel() {
+  const el = $('panel'), W = cur.W, t = state.sel ? W.by.get(state.sel) : null;
+  if (!t) {
+    let n = 0; W.by.forEach(x => { if (x.active) n++; });
+    el.innerHTML = `<h2>All classes</h2>
+      <p class="hint" style="font-size:13px;margin:0">Select a term in the tree, or find one with the search box, to edit it. Every edit is checked as you make it:
+      a term is never deleted, only retired or merged; each RM type/subtype belongs to one term; names are unique among siblings.</p>
+      <dl class="facts"><dt>Active terms</dt><dd class="num">${n}</dd><dt>Your edits</dt><dd class="num">${ops.length}</dd></dl>
+      <div class="actions"><button class="btn" id="a-add">Add a top-level term…</button></div>`;
+    $('a-add').onclick = () => dlgAdd('');
+    return;
+  }
+  if (!t.active) {
+    const to = W.by.get(t.fate.to), o = ops.find(o => o.id === t.id && (o.k === 'merge' || o.k === 'retire'));
+    el.innerHTML = `${crumbs(t)}<h2 style="text-decoration:line-through;color:var(--gone-ink)">${esc(t.label)}</h2>
+      <div class="badges">${badge('gone', t.fate.k === 'merge' ? 'Merged in your edits' : 'Retired in your edits')}</div>
+      <dl class="facts"><dt>ID</dt><dd><code>${esc(t.id)}</code> (kept, marked retired)</dd>
+      <dt>${t.fate.k === 'merge' ? 'Merged into' : 'Consider'}</dt><dd><button class="link" data-go="${esc(to.id)}">${esc(to.label)}</button></dd>
+      ${fams(t.id) ? `<dt>Dfam 4.0 fam.</dt><dd class="num">${fmt(fams(t.id))}</dd>` : ''}</dl>
+      ${o?.note ? `<div class="note">${esc(o.note)}</div>` : ''}
+      <div class="actions"><button class="btn" id="a-undo">Undo the ${t.fate.k === 'merge' ? 'merge' : 'retirement'}</button></div>`;
+    $('a-undo').onclick = () => uncommit(o);
+    wireGo(el); return;
+  }
+  const b = BASEMAP.get(t.id), kids = children(W, t.id);
+  const synItems = t.syn.map(([s, sc, mine]) => `<li class="${mine ? 'pending' : ''}"><span class="grow">${esc(s)} <span class="hint">${esc(sc)}</span></span>` +
+    (mine ? `<button class="x" data-unsyn="${esc(s)}" aria-label="Remove ${esc(s)}">×</button>` : '') + `</li>`).join('');
+  const mapItems = t.maps.map(([p, l, src, st]) => `<li class="${st === 'new' ? 'pending' : st === 'removed' ? 'removed' : ''}"><span class="grow">${esc(src)}: <code>${esc(l)}</code> <span class="hint">${esc(p)}</span></span>` +
+    (st === 'removed' ? `<button class="link" data-unmapdel="${esc(src)}|${esc(l)}">undo</button>` : `<button class="x" data-mapdel="${esc(src)}|${esc(l)}" aria-label="Remove this mapping">×</button>`) + `</li>`).join('');
+  el.innerHTML = `${crumbs(t)}
+    <h2>${esc(t.label)}</h2>
+    ${t.marks.size ? `<div class="badges">${[...t.marks].map(k => badge(k)).join('')}</div>` : ''}
+    <dl class="facts">
+      <dt>ID</dt><dd>${t.isNew ? '<span class="hint">new: gets an ID when accepted</span>' : `<code>${esc(t.id)}</code>`}</dd>
+      <dt>Parent</dt><dd>${esc(nameOf(W, t.parent))}${t.marks.has('moved') ? ` <button class="link" id="a-unmove">undo</button>` : ''}</dd>
+      <dt>Dfam 4.0 fam.</dt><dd class="num">${t.isNew ? '<span class="hint">none yet</span>' : fmt(fams(t.id))}</dd>
+      ${kids.length ? `<dt>Subterms</dt><dd class="num">${kids.length}</dd>` : ''}
+    </dl>
+    ${field(t, 'label', 'Name', 'text', b ? 'Renaming keeps the ID; the old name stays as a synonym.' : '')}
+    ${field(t, 'rm', 'RM type/subtype', 'text', 'Empty for a grouping, which takes no families.')}
+    ${field(t, 'title', 'Title', 'text')}
+    ${field(t, 'definition', 'Description', 'area')}
+    ${field(t, 'hyperlink', 'Hyperlink', 'url')}
+    ${t.comment ? `<div class="note">${esc(t.comment)}</div>` : ''}
+    <h3>Synonyms</h3>
+    ${synItems ? `<ul class="items">${synItems}</ul>` : '<span class="hint">none</span>'}
+    <div class="addrow"><input type="text" id="syn-name" data-f="syn-name" placeholder="Another name for it" aria-label="New synonym">
+      <select id="syn-scope" aria-label="Synonym scope">${SCOPES.map(s => `<option>${s}</option>`).join('')}</select>
+      <button class="btn" id="syn-add">Add</button></div><div class="err" id="e-syn"></div>
+    <h3>Mappings to other systems</h3>
+    ${mapItems ? `<ul class="items">${mapItems}</ul>` : '<span class="hint">none</span>'}
+    <div class="addrow"><select id="map-src" aria-label="System">${SOURCES.map(s => `<option>${s}</option>`).join('')}</select>
+      <input type="text" id="map-label" data-f="map-label" placeholder="Its class there, e.g. D/M (Maverick)" aria-label="Class in that system">
+      <button class="btn" id="map-add">Add</button></div><div class="err" id="e-map"></div>
+    <div class="actions">
+      <button class="btn" id="a-move">Move…</button>
+      <button class="btn" id="a-add">Add a subterm…</button>
+      ${t.isNew ? `<button class="btn danger" id="a-remove">Remove this new term</button>`
+        : `<button class="btn" id="a-merge">Merge into…</button><button class="btn danger" id="a-retire">Retire…</button>`}
+    </div>`;
+  wireGo(el);
+  const commitField = (f, val) => {
+    val = clean(val);
+    const op = f === 'label' ? { k: 'rename', id: t.id, label: val } : f === 'rm' ? { k: 'relabel', id: t.id, rm: val } : { k: 'text', id: t.id, field: f, value: val };
+    const err = commit(op);
+    if (err) { $('e-' + f).textContent = err; }
+  };
+  ['label', 'rm', 'title', 'definition', 'hyperlink'].forEach(f => {
+    const inp = $('f-' + f);
+    inp.addEventListener('change', () => setTimeout(() => commitField(f, inp.value)));
+    if (inp.tagName === 'INPUT') inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = f === 'label' ? t.label : f === 'rm' ? t.rm : t[f]; inp.blur(); } });
+  });
+  el.querySelectorAll('[data-undo]').forEach(x => x.onclick = () => {
+    const f = x.dataset.undo, k = f === 'label' ? 'rename' : f === 'rm' ? 'relabel' : 'text';
+    uncommit(opsFor(t.id, k, k === 'text' ? f : undefined));
+  });
+  $('a-move').onclick = () => dlgPick(`Move ${t.label}`, `Pick its new parent. Its ${kids.length ? 'subterms move with it' : 'ID and families stay'}.`,
+    x => x.id !== t.parent && x.id !== t.id && !isUnder(W, x.id, t.id), x => commit({ k: 'move', id: t.id, parent: x.id }), true);
+  if ($('a-unmove')) $('a-unmove').onclick = () => uncommit(opsFor(t.id, 'move'));
+  $('syn-add').onclick = () => { const err = commit({ k: 'synonym', id: t.id, name: clean($('syn-name').value), scope: $('syn-scope').value }); if (err) $('e-syn').textContent = err; };
+  $('syn-name').addEventListener('keydown', e => { if (e.key === 'Enter') $('syn-add').click(); });
+  el.querySelectorAll('[data-unsyn]').forEach(x => x.onclick = () => {
+    const o = ops.find(o => (o.k === 'synonym' && o.id === t.id && o.name === x.dataset.unsyn) || (o.k === 'merge' && o.to === t.id && o.syn && W.by.get(o.id)?.label === x.dataset.unsyn));
+    if (o?.k === 'merge') toast('That synonym comes with a merge: undo the merge to remove it.'); else if (o) uncommit(o);
+  });
+  $('map-add').onclick = () => { const err = commit({ k: 'mapadd', id: t.id, src: $('map-src').value, label: clean($('map-label').value), pred: 'closeMatch' }); if (err) $('e-map').textContent = err; };
+  $('map-label').addEventListener('keydown', e => { if (e.key === 'Enter') $('map-add').click(); });
+  el.querySelectorAll('[data-mapdel]').forEach(x => x.onclick = () => { const [src, l] = x.dataset.mapdel.split('|'); const err = commit({ k: 'mapdel', id: t.id, src, label: l }); if (err) $('e-map').textContent = err; });
+  el.querySelectorAll('[data-unmapdel]').forEach(x => x.onclick = () => { const [src, l] = x.dataset.unmapdel.split('|'); uncommit(ops.filter(o => o.k === 'mapdel' && o.id === t.id && o.src === src && o.label === l)); });
+  $('a-add').onclick = () => dlgAdd(t.id);
+  if (t.isNew) $('a-remove').onclick = () => { state.sel = t.parent; uncommit(ops.find(o => o.k === 'add' && o.id === t.id)); };
+  else { $('a-merge').onclick = () => dlgFate(t, 'merge'); $('a-retire').onclick = () => dlgFate(t, 'retire'); }
+}
+function wireGo(el) { el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => select(b.dataset.go)); }
+
+/* ---------- dialogs ---------- */
+const dlg = $('dlg');
+function openDlg(html, onOk) {
+  dlg.innerHTML = `<form class="dlg">${html}</form>`;
+  const form = dlg.querySelector('form');
+  form.onsubmit = e => { e.preventDefault(); onOk && onOk(); };
+  form.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close());
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector('[autofocus]')?.focus();
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+function candidates(filter, q) {
+  q = q.toLowerCase(); const out = [];
+  cur.W.by.forEach(t => {
+    if (!t.active || !filter(t)) return;
+    if (q && !(t.label.toLowerCase().includes(q) || t.rm.toLowerCase().includes(q) || t.id.toLowerCase().includes(q))) return;
+    out.push(t);
+  });
+  return out.sort((a, b) => (a.label.toLowerCase().startsWith(q) ? 0 : 1) - (b.label.toLowerCase().startsWith(q) ? 0 : 1) || a.label.localeCompare(b.label)).slice(0, 60);
+}
+const pathOf = t => { const a = []; for (let p = t, g = 0; p && g < 80; p = cur.W.by.get(p.parent), g++) a.unshift(p.label); return a.join(';').replace('Interspersed_Repeat;Transposable_Element;', '…;'); };
+// pick a term; onPick returns an error message to show, or null to close
+function dlgPick(title, text, filter, onPick, allowTop) {
+  openDlg(`<h2>${esc(title)}</h2><p class="hint" style="font-size:13px">${esc(text)}</p>
+    <input type="search" id="pk-q" placeholder="Type part of a name, RM type/subtype or ID" autofocus autocomplete="off" aria-label="Find a term" style="width:100%">
+    <ul class="picklist" id="pk-list" role="listbox"></ul><div class="err" id="pk-err"></div>
+    <div class="foot"><button class="btn" type="button" data-close>Cancel</button></div>`, () => pick(dlg.querySelector('#pk-list li[data-id]')));
+  const pick = li => { if (!li) return; const t = li.dataset.id ? cur.W.by.get(li.dataset.id) : { id: '' };
+    const r = onPick(t); if (typeof r === 'string') $('pk-err').textContent = r; else if (r !== false) dlg.close(); };
+  const draw = () => {
+    const list = candidates(filter, $('pk-q').value);
+    $('pk-list').innerHTML = (allowTop && !$('pk-q').value ? `<li data-id=""><b>Top level</b><span class="p">no parent</span></li>` : '') +
+      list.map(t => `<li data-id="${esc(t.id)}"><span>${esc(t.label)}</span><span class="p">${esc(pathOf(t))}</span></li>`).join('') || '<li class="hint">No match.</li>';
+  };
+  $('pk-q').oninput = draw; draw();
+  $('pk-list').onclick = e => pick(e.target.closest('li[data-id]'));
+}
+function dlgAdd(parent) {
+  openDlg(`<h2>Add a term under ${esc(nameOf(cur.W, parent))}</h2>
+    <div class="fld"><label for="ad-name">Name</label><input type="text" id="ad-name" autofocus placeholder="e.g. IS607EU"></div>
+    <div class="fld"><label for="ad-rm">RM type/subtype</label><input type="text" id="ad-rm" placeholder="e.g. DNA/IS607EU"><span class="hint">Leave empty for a grouping, which takes no families.</span></div>
+    <div class="fld"><label for="ad-title">Title <span class="hint">(optional)</span></label><input type="text" id="ad-title"></div>
+    <div class="fld"><label for="ad-why">Why <span class="hint">(optional, for the reviewers)</span></label><input type="text" id="ad-why"></div>
+    <div class="err" id="ad-err"></div>
+    <div class="foot"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Add</button></div>`, () => {
+    const id = 'new:' + (++seq), list = [{ k: 'add', id, parent, label: clean($('ad-name').value), rm: clean($('ad-rm').value), note: clean($('ad-why').value) }];
+    if (clean($('ad-title').value)) list.push({ k: 'text', id, field: 'title', value: clean($('ad-title').value) });
+    const err = commit(list);
+    if (err) { $('ad-err').textContent = err; seq--; return; }
+    dlg.close(); state.open.add(parent); select(id);
+  });
+}
+function dlgFate(t, k) {
+  const n = fams(t.id), kids = children(cur.W, t.id);
+  if (kids.length) { toast(`${t.label} still has ${kids.length} subterm${kids.length > 1 ? 's' : ''}. Move ${kids.length > 1 ? 'them' : 'it'} first, or merge ${kids.length > 1 ? 'them' : 'it'} too.`); return; }
+  const intro = k === 'merge'
+    ? `${t.label} is retired and replaced by the term you pick, which takes its ${n ? fmt(n) + ' Dfam 4.0 ' : ''}families. Use this when the two name the same elements, or ${t.label} is a part of the other.`
+    : `${t.label} is retired, and readers are pointed to the term you pick. Use this for a grouping that is dissolved, or a term split in two` + (n ? `. Its ${fmt(n)} Dfam 4.0 families will need a new term: a curator moves them.` : '.');
+  dlgPick(`${k === 'merge' ? 'Merge' : 'Retire'} ${t.label}`, intro, x => x.id !== t.id, x => { confirmFate(t, k, x); return false; });
+}
+function confirmFate(t, k, to) {
+  openDlg(`<h2>${k === 'merge' ? `Merge ${esc(t.label)} into ${esc(to.label)}` : `Retire ${esc(t.label)}`}</h2>
+    <p>${k === 'merge' ? `${esc(t.label)} keeps its ID <code>${esc(t.id)}</code>, marked retired and replaced by ${esc(to.label)}.`
+      : `${esc(t.label)} keeps its ID <code>${esc(t.id)}</code>, marked retired. Readers are pointed to ${esc(to.label)}.`} Nothing is deleted.</p>
+    ${k === 'merge' ? `<div class="fld"><label for="fx-syn">Keep “${esc(t.label)}” as a synonym of ${esc(to.label)}</label>
+      <select id="fx-syn"><option value="narrow">yes, narrow (it was a part of ${esc(to.label)})</option><option value="exact">yes, exact (they were the same thing)</option><option value="">no</option></select></div>` : ''}
+    <div class="fld"><label for="fx-why">Why <span class="hint">(optional, for the reviewers)</span></label><input type="text" id="fx-why" autofocus></div>
+    <div class="err" id="fx-err"></div>
+    <div class="foot"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">${k === 'merge' ? 'Merge' : 'Retire'}</button></div>`, () => {
+    const err = commit({ k, id: t.id, to: to.id, syn: k === 'merge' ? $('fx-syn').value : '', note: clean($('fx-why').value) });
+    if (err) { $('fx-err').textContent = err; return; }
+    dlg.close(); select(t.id);
+  });
+}
+
+/* ---------- review and submit ---------- */
+const branchOf = v => v.kind === 'release' ? 'main' : v.ref;
+function changeFile(meta) {
+  const head = ['# Proposed changes to the Dfam classification, made with the editor page (prototype).',
+    `# Base: ${vname(V)}, ${V.kind === 'release' ? 'tag ' : 'branch '}${V.ref}, commit ${V.commit}`,
+    meta.name ? `# Proposed by: ${clean(meta.name)}` : null, meta.about ? `# About: ${clean(meta.about)}` : null,
+    `# Change level: ${levelOf(cur.done)}`,
+    '# Applied with scripts/apply_proposal.py when the pull request is merged; docs/maintaining.md explains the workflow.'].filter(Boolean);
+  const rows = []; cur.done.forEach(d => d.rows.forEach(r => rows.push(r)));
+  const body = rows.map((r, i) => [`P${String(i + 1).padStart(3, '0')}`, r[0], r[1], r[2], r[3], r[4], r[5], 'ready', '', r[6], r[7], r[8]].map(clean).join('\t'));
+  return head.concat(['change\taction\tterm\tlabel\tproposal\trm_before\trm_after\tstatus\tsheet_rows\tnote\tbefore\tafter'], body).join('\n') + '\n';
+}
+function fileName(about) {
+  const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const slug = clean(about).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  return `${day}-${slug || 'changes'}.tsv`;
+}
+$('review').onclick = () => {
+  const me = who.get(), lvl = levelOf(cur.done);
+  const why = { major: 'it retires or merges a term, or changes an existing RM type/subtype', minor: 'it adds, moves or renames terms, or adds synonyms or mappings', patch: 'it only edits titles, descriptions or links' };
+  openDlg(`<h2>Your changes</h2>
+    <p class="level">A <b>${lvl}</b> change: ${why[lvl]}.${V.kind === 'draft' ? ` It joins the ${esc(vname(V))}.` : ''}</p>
+    <ul class="changes">${cur.done.map((d, i) => `<li><span class="grow">${d.text}${d.op.note ? `<span class="why">${esc(d.op.note)}</span>` : ''}</span>` +
+      `<button class="x" type="button" data-rm="${i}" aria-label="Remove this edit">×</button></li>`).join('')}</ul>
+    <div class="fld"><label for="rv-name">Your name</label><input type="text" id="rv-name" autofocus value="${esc(me.name || '')}" placeholder="So the maintainers know who to ask"></div>
+    <div class="fld"><label for="rv-about">In a few words, what is this about?</label><input type="text" id="rv-about" value="${esc(me.about || '')}" placeholder="e.g. Serine recombinase DNA transposons"></div>
+    <details><summary class="hint" style="cursor:pointer">Show the change file</summary><pre class="file" id="rv-file"></pre></details>
+    <ol class="steps"><li><b>Open on GitHub</b> shows the file in GitHub's “new file” page. Sign in if asked.</li>
+      <li>At the bottom, pick <i>Create a new branch for this commit and start a pull request</i>, then <b>Propose changes</b>.</li>
+      <li>On the next page, <b>Create pull request</b>. The maintainers review it there.</li></ol>
+    <div class="foot"><button class="btn danger" type="button" id="rv-clear">Discard all edits</button><span style="flex:1"></span>
+      <button class="btn" type="button" id="rv-copy">Copy</button><button class="btn" type="button" id="rv-dl">Download</button>
+      <button class="btn" type="button" data-close>Close</button><a class="btn primary" id="rv-gh" target="_blank" rel="noopener">Open on GitHub ↗</a></div>`);
+  const meta = () => ({ name: $('rv-name').value, about: $('rv-about').value });
+  // GitHub's new-file page takes the file in its address; past ~8,000 characters that link breaks, so hand GitHub the file instead
+  const ghLink = () => {
+    const text = changeFile(meta()), br = encodeURIComponent(branchOf(V));
+    const url = `${DATA.repo}/new/${br}/proposals?filename=${encodeURIComponent(fileName(meta().about))}&value=${encodeURIComponent(text)}`;
+    return url.length <= 8000 ? { url } : { url: `${DATA.repo}/upload/${br}/proposals`, upload: true };
+  };
+  const refresh = () => { who.set(meta()); $('rv-file').textContent = changeFile(meta()); $('rv-gh').href = ghLink().url; };
+  $('rv-name').oninput = $('rv-about').oninput = refresh; refresh();
+  dlg.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { uncommit(cur.done[+b.dataset.rm].op); ops.length ? $('review').click() : dlg.close(); });
+  $('rv-copy').onclick = () => navigator.clipboard?.writeText(changeFile(meta())).then(() => toast('Copied.'), () => toast('This browser would not copy; use Download.'));
+  $('rv-dl').onclick = () => download(changeFile(meta()), fileName(meta().about));
+  $('rv-gh').onclick = () => {
+    if (!ghLink().upload) return;
+    download(changeFile(meta()), fileName(meta().about));
+    toast('The file is too long for a link, so it was downloaded: drag it onto the GitHub page that opened.');
+  };
+  $('rv-clear').onclick = () => {   // asks once on the button itself
+    const b = $('rv-clear');
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = `Discard ${ops.length > 1 ? `all ${ops.length} edits` : "your edit"}? Click again`; return; }
+    state.sel = ''; uncommit(ops.slice()); dlg.close();
+  };
+};
+function download(text, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/tab-separated-values' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---------- search ---------- */
+const q = $('q'), sugg = $('sugg'); let hits = [], hi = -1;
+function suggest() {
+  const s = q.value.trim().toLowerCase(); hits = [];
+  if (s) cur.W.by.forEach(t => { if ((t.active || t.fate) && [t.label, t.rm, t.id, t.title, ...t.syn.map(x => x[0])].join(' ').toLowerCase().includes(s)) hits.push(t); });
+  hits.sort((a, b) => (a.label.toLowerCase().startsWith(s) ? 0 : 1) - (b.label.toLowerCase().startsWith(s) ? 0 : 1) || a.label.localeCompare(b.label));
+  hits = hits.slice(0, 40); hi = hits.length ? 0 : -1;
+  sugg.innerHTML = hits.map((t, i) => `<li role="option" aria-selected="${i === hi}" data-i="${i}"><span>${esc(t.label)}</span><span class="p">${esc(t.rm || pathOf(t))}</span></li>`).join('');
+  sugg.hidden = !hits.length;
+}
+q.oninput = suggest;
+q.onkeydown = e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; sugg.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', i === hi)); }
+  else if (e.key === 'Enter' && hits[hi]) { pickHit(hi); } else if (e.key === 'Escape') sugg.hidden = true;
+};
+sugg.onmousedown = e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); pickHit(+li.dataset.i); } };
+q.onblur = () => setTimeout(() => sugg.hidden = true, 150);
+function pickHit(i) { const t = hits[i]; if (!t) return; sugg.hidden = true; q.value = ''; select(t.id); }
+
+let toastT;
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 5000); }
+
+/* ---------- start ---------- */
+const verSel = $('ver');
+// only what can still change: the latest release (edits go to main) and the drafts (edits go to their branch)
+const EDITABLE = VERSIONS.filter(v => v.kind === 'draft' || v.key === DATA.start);
+verSel.innerHTML = EDITABLE.slice().reverse().map(v => `<option value="${esc(v.key)}">${esc(vname(v))}${v.kind === 'draft' ? ` (branch ${esc(v.ref)})` : ''}</option>`).join('');
+function useVersion(key) {
+  V = VER.get(key); BASE = baseOf(V); BASEMAP = new Map(BASE.map(t => [t.id, t]));
+  const notes = loadSaved();
+  cur = replay(ops);
+  const nb = $('notice'); nb.hidden = !notes.length && storageOK;
+  nb.innerHTML = (storageOK ? '' : '<b>This browser is not keeping your edits.</b> Download them before you close the page.') +
+    (notes.length ? `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>` : '');
+  state.open = new Set(); BASE.filter(t => t.active && !t.parent).forEach(t => state.open.add(t.id));
+  const h = location.hash.slice(1).replace('-', ':');
+  state.sel = cur.W.by.get(h)?.active ? h : '';
+  try { history.replaceState(null, '', `?v=${encodeURIComponent(key)}${location.hash}`); } catch (e) {}
+  $('footer').innerHTML = `Built from <a href="${DATA.repo}" target="_blank" rel="noopener">${esc(DATA.repo.replace('https://', ''))}</a>. ` +
+    `Your edits are kept per version in this browser's storage. Family counts are the Dfam 4.0 assignments.`;
+  select(state.sel);
+  renderBar();
+}
+verSel.onchange = () => useVersion(verSel.value);
+(function start() {
+  const want = new URLSearchParams(location.search).get('v');
+  const draft = VERSIONS.filter(v => v.kind === 'draft').pop();
+  const key = EDITABLE.some(v => v.key === want) ? want : (draft || VER.get(DATA.start)).key;
+  verSel.value = key; useVersion(key);
+})();
+</script>
