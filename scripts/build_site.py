@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the classification explorer: one HTML page holding every version.
+"""Build the classification explorer and the editor page: HTML pages holding every version.
 
 Each release tag (vX.Y.Z) is a version. A branch whose terms.tsv differs
 from every release is shown as a draft, named by its VERSION file. The
@@ -9,6 +9,9 @@ All versions are read from git, so the page does not depend on which
 branch is checked out. Remote branches (origin/*) are used when there
 are any, otherwise local ones. The workflow in .github/workflows/pages.yml
 runs this and publishes build/site/ with GitHub Pages.
+
+Writes build/site/index.html (the explorer) and build/site/edit/index.html (the page
+for proposing changes), both from the same data.
 
 Run as: python3 scripts/build_site.py [--out build/site]
 """
@@ -23,7 +26,8 @@ import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = os.path.join(ROOT, "site", "explorer.template.html")
+# template -> page, relative to --out
+PAGES = [("explorer.template.html", "index.html"), ("editor.template.html", os.path.join("edit", "index.html"))]
 COUNTS = os.path.join(ROOT, "stats", "dfam-4.0-family-counts.tsv")
 REPO_URL = "https://github.com/Dfam-consortium/dfam-classification"
 RELEASE_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
@@ -136,12 +140,15 @@ def main():
                 start=latest[-1]["key"])
 
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = open(TEMPLATE, encoding="utf-8").read()
-    if "/*__DATA__*/null" not in html:
-        raise SystemExit(f"{TEMPLATE} has no /*__DATA__*/null placeholder")
-    os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(args.out, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(html.replace("/*__DATA__*/null", js))
+    for tpl, page in PAGES:
+        tpl = os.path.join(ROOT, "site", tpl)
+        html = open(tpl, encoding="utf-8").read()
+        if "/*__DATA__*/null" not in html:
+            raise SystemExit(f"{tpl} has no /*__DATA__*/null placeholder")
+        out = os.path.join(args.out, page)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(html.replace("/*__DATA__*/null", js))
     for v in versions:
         print(f"{v['key']:<20} {v['kind']:<8} {v['ref']:<10} {v['commit']} {v['date']}  {len(v['terms'])} terms")
 

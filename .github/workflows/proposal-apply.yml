@@ -1,0 +1,54 @@
+name: proposal-apply
+
+# After a pull request with a change file under proposals/ is merged:
+# apply the edits to the branch, move the file to proposals/accepted/, and
+# commit the result (terms.tsv, synonyms.tsv, mappings.sssom.tsv, last-id,
+# VERSION, CHANGELOG.md). Runs on main and on a version branch such as
+# 2.0.0. A file that no longer applies stays in proposals/ and the run
+# fails; docs/maintaining.md says what to do then.
+on:
+  push:
+    branches: [main, "[0-9]+.[0-9]+.[0-9]+"]
+    paths: ["proposals/*.tsv"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proposal-apply-${{ github.ref }}   # one at a time per branch: each applies on top of the last
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply the proposals
+        id: apply
+        continue-on-error: true
+        run: python3 scripts/apply_proposal.py --report report.md
+      - name: Report
+        if: always()
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate and build
+        run: make && make check-previous
+      - name: Commit
+        run: |
+          git add -A terms.tsv synonyms.tsv mappings.sssom.tsv last-id VERSION CHANGELOG.md proposals
+          if git diff --cached --quiet; then echo "nothing applied"; exit 0; fi
+          files=$(git diff --cached --name-only --no-renames --diff-filter=A -- proposals/accepted | xargs -n1 basename | paste -sd, -)
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Apply proposals: $files" -m "Applied by the proposal-apply workflow (scripts/apply_proposal.py)."
+          git push
+      - name: Fail if a proposal was left out
+        if: steps.apply.outcome == 'failure'
+        run: |
+          echo "A proposal could not be applied and is still in proposals/; see the report above." >&2
+          exit 1

@@ -4,7 +4,8 @@ name: pages
 # The page holds every release tag plus any branch with unreleased terms,
 # so it is rebuilt whenever one of those may have moved:
 # - a push to main;
-# - after the validate or release workflow (pull requests, release tags);
+# - after the validate, release or proposal-apply workflow (pull requests,
+#   release tags, accepted proposals);
 # - hourly, to pick up pushes to a draft branch with no pull request yet;
 # - by hand: Actions > pages > Run workflow, or `gh workflow run pages`.
 # These all run from main, which is the only branch the github-pages
@@ -13,7 +14,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [validate, release]
+    workflows: [validate, release, proposal-apply]
     types: [completed]
   schedule:
     - cron: "17 * * * *"
@@ -47,7 +48,7 @@ jobs:
       - name: Compare with the published page
         id: compare
         run: |
-          new=$(sha256sum build/site/index.html | cut -d' ' -f1)
+          new=$(find build/site -name '*.html' | sort | xargs cat | sha256sum | cut -d' ' -f1)
           echo "$new" > build/site/sha256.txt
           old=$(curl -fsSL "${{ steps.pages.outputs.base_url }}/sha256.txt" 2>/dev/null || true)
           if [ "$new" = "$old" ] && [ "${{ github.event_name }}" != workflow_dispatch ]; then
