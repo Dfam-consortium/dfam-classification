@@ -1,0 +1,57 @@
+name: proposal-check
+
+# A pull request that adds a change file under proposals/ (made with the
+# editor page, site/editor.template.html): check that its edits apply to
+# the branch as it is now, and post the result on the pull request.
+# Nothing is written. docs/maintaining.md describes the whole workflow.
+on:
+  pull_request:
+    paths: ["proposals/*.tsv"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # the default checkout is the pull request merged into the latest target branch,
+      # so the check sees every proposal accepted since the curator started
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # the release tags: the version bump is counted from the last release
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply this pull request's proposals to a copy
+        id: check
+        continue-on-error: true
+        run: |
+          # HEAD is the merge commit; its first parent is the target branch
+          files=$(git diff --name-only --no-renames --diff-filter=AM HEAD^1 HEAD -- 'proposals/*.tsv')
+          echo "checking: $files"
+          python3 scripts/apply_proposal.py --check --report report.md $files
+      - name: Post the result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          {
+            echo
+            if [ "${{ steps.check.outcome }}" = success ]; then
+              echo "When a maintainer merges this pull request, these edits are applied to \`$BASE\` automatically."
+            else
+              echo "These edits cannot be merged as they are. Make the edits again in the editor page, which"
+              echo "now starts from the current version, and submit a new file; or a maintainer can edit this one."
+            fi
+          } >> report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # one comment per pull request, updated on each push; a fork's pull request may not comment
+          gh pr comment "$PR" --body-file report.md --edit-last --create-if-none \
+            || gh pr comment "$PR" --body-file report.md || echo "could not comment; see the job summary"
+      - name: Fail if the proposals do not apply
+        if: steps.check.outcome == 'failure'
+        run: exit 1

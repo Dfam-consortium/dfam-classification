@@ -26,7 +26,8 @@ have the built files attached.
 | `releases/` | The built files of each release |
 | `legacy/` | The Dfam 4.0 files that version 1.0.0 was converted from |
 | `scripts/` | Validation, ID assignment and build |
-| `site/` | Template for the explorer page (`make site`) |
+| `site/` | Templates for the explorer and its page for proposing changes (`make site`) |
+| `proposals/` | Proposed changes from that page; `docs/maintaining.md` explains them |
 
 ## Editing
 
