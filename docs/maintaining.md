@@ -31,10 +31,12 @@ editor page (/edit/)
    filled in under `proposals/`, on the branch the version came from:
    `main` for a release, the draft's own branch (such as `2.0.0`) for a
    draft. The curator saves it as a new branch and opens a pull request.
-   They need a GitHub account. With write access to the repository the
-   pull request comes from a branch here; without it, GitHub makes a
-   fork, and the check cannot comment (it still runs and reports in its
-   job summary).
+   They need a GitHub account with write access to the repository. Without
+   write access GitHub tries to fork the repository instead; that route
+   has failed for at least one outside visitor and is not supported. GitHub
+   also offers people with write access "Commit directly to the branch".
+   The editor tells them not to pick it: a file committed that way is not
+   applied (step 5).
 3. The **proposal-check** workflow applies the file to a copy of the
    branch as it is now, not as it was when the curator started, and
    comments with the result. The comment lists every edit in plain words,
@@ -42,7 +44,10 @@ editor page (/edit/)
    will become. It says plainly when a file cannot be applied, and why.
 4. A maintainer reads the comment and merges, or asks for changes in the
    pull request.
-5. The **proposal-apply** workflow applies the file to the branch, moves
+5. The **proposal-apply** workflow first checks that the file came in
+   through a merged pull request into that branch, and leaves any file
+   that did not in `proposals/` (see "When a proposal does not apply").
+   It applies the file to the branch, moves
    it to `proposals/accepted/`, and commits the changed
    `terms.tsv`, `synonyms.tsv`, `mappings.sssom.tsv`, `last-id`,
    `VERSION` and `CHANGELOG.md` as `github-actions[bot]`.
@@ -59,9 +64,9 @@ editor page (/edit/)
 | `scripts/proposals.py` | Applies a change file to the tables, checking each edit. Shared by everything below. |
 | `scripts/apply_proposal.py` | Applies or checks the files in `proposals/`; raises `VERSION`; writes the changelog. |
 | `.github/workflows/proposal-check.yml` | Runs `apply_proposal.py --check` on a pull request's new proposal files, and comments. |
-| `.github/workflows/proposal-apply.yml` | Runs `apply_proposal.py` after a merge to `main` or a version branch, and commits. |
+| `.github/workflows/proposal-apply.yml` | Runs `apply_proposal.py` after a merge to `main` or a version branch, on the files that came through a merged pull request, and commits. |
 | `.github/workflows/pages.yml` | Rebuilds and publishes the site after a push to `main`, a validate, release or proposal-apply run, hourly, or by hand. |
-| `.github/workflows/validate.yml` | Runs `make` and `make check-previous` on every pull request. |
+| `.github/workflows/validate.yml` | Runs `make` and `make check-previous` on every pull request and on pushes to `main` and version branches. |
 | `.github/workflows/release.yml` | Publishes a GitHub release when a version tag is pushed. |
 | `proposals/` | Change files waiting to be applied. Normally empty: a file sits here only between merge and apply, or when it could not be applied. |
 | `proposals/accepted/` | Every applied change file, kept as the record of who proposed what. |
@@ -108,6 +113,13 @@ applies whole or not at all.
   Fix the file on the branch, or delete it and ask for a new proposal.
   Then rerun **proposal-apply** from the Actions tab (Run workflow, pick
   the branch). Other files in the same run that did apply are committed.
+- **Committed directly, without a pull request.** The file stays in
+  `proposals/`, nothing in it is applied, and the run fails with "not
+  applied, it did not come through a pull request". Every later run on
+  that branch fails the same way until the file is dealt with. Either
+  delete it from the branch and submit it again with a pull request, or,
+  if a maintainer committed it on purpose, rerun **proposal-apply** by
+  hand with "Also apply files committed directly" ticked.
 
 ## The change file
 
@@ -208,6 +220,9 @@ either merged or deliberately left for the next version.
   declares. If `main` or `2.0.0` is protected so that every change needs a
   pull request, allow GitHub Actions to bypass that rule (Settings >
   Rules), or the push is refused.
+- **Finding the pull request:** `proposal-apply` asks GitHub which pull
+  request each file's commit came from, using the `pull-requests: read`
+  permission it declares.
 - **A push by a workflow starts no other workflow** (GitHub's rule), so
   `pages` and `validate` are not triggered by the bot's commit directly.
   `pages` listens for `proposal-apply` finishing instead, and
@@ -221,7 +236,7 @@ From the repository root:
 ```
 python3 scripts/apply_proposal.py --check              # what the files in proposals/ would do
 python3 scripts/apply_proposal.py --check FILE.tsv     # one file, anywhere
-python3 scripts/apply_proposal.py                      # apply them, as the workflow does
+python3 scripts/apply_proposal.py                      # apply them (no pull-request check: that is in the workflow)
 make && make check-previous                            # validate and build
 make site                                              # build the explorer and editor into build/site/
 ```

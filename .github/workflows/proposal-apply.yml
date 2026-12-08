@@ -6,14 +6,27 @@ name: proposal-apply
 # VERSION, CHANGELOG.md). Runs on main and on a version branch such as
 # 2.0.0. A file that no longer applies stays in proposals/ and the run
 # fails; docs/maintaining.md says what to do then.
+#
+# Only files that came in through a merged pull request are applied, so
+# every change has been through proposal-check and a maintainer. A file
+# committed straight to the branch is left in proposals/ and the run
+# fails. To apply such a file anyway, run this workflow by hand (Actions >
+# proposal-apply > Run workflow) with "Also apply files committed
+# directly" ticked.
 on:
   push:
     branches: [main, "[0-9]+.[0-9]+.[0-9]+"]
     paths: ["proposals/*.tsv"]
   workflow_dispatch:
+    inputs:
+      include_direct:
+        description: "Also apply files committed directly, without a pull request"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pull-requests: read   # to find the pull request each file came from
 
 concurrency:
   group: proposal-apply-${{ github.ref }}   # one at a time per branch: each applies on top of the last
@@ -29,13 +42,40 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Keep only files that came through a merged pull request
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          INCLUDE_DIRECT: ${{ inputs.include_direct || false }}
+        run: |
+          take=""; : > held.md
+          for f in proposals/*.tsv; do
+            [ -e "$f" ] || continue
+            sha=$(git log --diff-filter=A --format=%H -1 -- "$f")
+            prs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/pulls" \
+                    --jq "[.[] | select(.merged_at != null and .base.ref == \"$BRANCH\") | .number] | join(\",\")")
+            if [ -n "$prs" ]; then
+              echo "$f: from pull request #$prs"; take="$take $f"
+            elif [ "$INCLUDE_DIRECT" = true ]; then
+              echo "$f: committed directly ($sha), applied because the run asked for it"; take="$take $f"
+            else
+              echo "$f: committed directly ($sha), not applied"
+              printf '### `%s`: not applied, it did not come through a pull request\n\n' "$(basename "$f")" >> held.md
+              printf -- '- It was committed straight to `%s` in %s. Delete it and submit it again with a pull request,\n' "$BRANCH" "$sha" >> held.md
+              printf -- '  or run proposal-apply by hand with "Also apply files committed directly" ticked.\n\n' >> held.md
+            fi
+          done
+          echo "files=$take" >> "$GITHUB_OUTPUT"
+          [ -s held.md ] && echo "held=true" >> "$GITHUB_OUTPUT" || true
       - name: Apply the proposals
         id: apply
+        if: steps.pick.outputs.files != ''
         continue-on-error: true
-        run: python3 scripts/apply_proposal.py --report report.md
+        run: python3 scripts/apply_proposal.py --report report.md ${{ steps.pick.outputs.files }}
       - name: Report
         if: always()
-        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+        run: cat held.md report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
       - name: Validate and build
         run: make && make check-previous
       - name: Commit
@@ -48,7 +88,7 @@ jobs:
               commit -m "Apply proposals: $files" -m "Applied by the proposal-apply workflow (scripts/apply_proposal.py)."
           git push
       - name: Fail if a proposal was left out
-        if: steps.apply.outcome == 'failure'
+        if: steps.apply.outcome == 'failure' || steps.pick.outputs.held == 'true'
         run: |
-          echo "A proposal could not be applied and is still in proposals/; see the report above." >&2
+          echo "A proposal was not applied and is still in proposals/; see the report above." >&2
           exit 1
