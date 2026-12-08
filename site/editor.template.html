@@ -140,6 +140,8 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 .level b { text-transform: capitalize; }
 pre.file { font: 11.5px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; overflow: auto; max-height: 220px; margin: 6px 0 0; white-space: pre; }
 ol.steps { margin: 0; padding-left: 20px; font-size: 13.5px; }
+ol.steps li + li { margin-top: 4px; }
+.steps .must { display: block; margin-top: 4px; border-left: 3px solid var(--draft); background: var(--draft-bg); padding: 6px 10px; border-radius: 0 7px 7px 0; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; box-shadow: 0 6px 20px rgb(0 0 0 / .2); max-width: min(90vw, 640px); z-index: 50; }
 .toast[hidden] { display: none; }
 footer { color: var(--faint); font-size: 12px; }
@@ -683,9 +685,10 @@ $('review').onclick = () => {
     <div class="fld"><label for="rv-name">Your name</label><input type="text" id="rv-name" autofocus value="${esc(me.name || '')}" placeholder="So the maintainers know who to ask"></div>
     <div class="fld"><label for="rv-about">In a few words, what is this about?</label><input type="text" id="rv-about" value="${esc(me.about || '')}" placeholder="e.g. Serine recombinase DNA transposons"></div>
     <details><summary class="hint" style="cursor:pointer">Show the change file</summary><pre class="file" id="rv-file"></pre></details>
-    <ol class="steps"><li><b>Open on GitHub</b> shows the file in GitHub's “new file” page. Sign in if asked.</li>
-      <li>At the bottom, pick <i>Create a new branch for this commit and start a pull request</i>, then <b>Propose changes</b>.</li>
-      <li>On the next page, <b>Create pull request</b>. The maintainers review it there.</li></ol>
+    <ol class="steps"><li><b>Open on GitHub</b> shows the file in GitHub's “new file” page. Sign in if asked. You need write access to the repository; if GitHub offers to fork it instead, ask the maintainers for access.</li>
+      <li>Click <b>Commit changes…</b>, then pick <i>Create a new branch for this commit and start a pull request</i> and click <b>Propose changes</b>.
+        <span class="must">Don't pick <i>Commit directly to the ${esc(branchOf(V))} branch</i>. A file committed directly is not reviewed and not applied.</span></li>
+      <li>On the next page, <b>Create pull request</b>. A check comments on it within a minute or two, and the maintainers review it there.</li></ol>
     <div class="foot"><button class="btn danger" type="button" id="rv-clear">Discard all edits</button><span style="flex:1"></span>
       <button class="btn" type="button" id="rv-copy">Copy</button><button class="btn" type="button" id="rv-dl">Download</button>
       <button class="btn" type="button" data-close>Close</button><a class="btn primary" id="rv-gh" target="_blank" rel="noopener">Open on GitHub ↗</a></div>`);
