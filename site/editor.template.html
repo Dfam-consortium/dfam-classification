@@ -141,6 +141,8 @@ dialog::backdrop { background: rgb(0 0 0 / .35); }
 pre.file { font: 11.5px/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; overflow: auto; max-height: 220px; margin: 6px 0 0; white-space: pre; }
 ol.steps { margin: 0; padding-left: 20px; font-size: 13.5px; }
 ol.steps li + li { margin-top: 4px; }
+.sent { margin: 10px 0 0; border-left: 3px solid var(--sel); background: var(--sel-bg); padding: 8px 10px; border-radius: 0 7px 7px 0; font-size: 13.5px; }
+.sent .btn, .banner .btn { margin-left: 4px; padding: 3px 9px; font-size: 13px; }
 .steps .must { display: block; margin-top: 4px; border-left: 3px solid var(--draft); background: var(--draft-bg); padding: 6px 10px; border-radius: 0 7px 7px 0; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13.5px; box-shadow: 0 6px 20px rgb(0 0 0 / .2); max-width: min(90vw, 640px); z-index: 50; }
 .toast[hidden] { display: none; }
@@ -362,20 +364,28 @@ function replay(list) {
 
 /* ---------- the edit list, kept in this browser ---------- */
 let ops = [], seq = 0, cur = null, storageOK = true;
+let sent = null;   // when these edits were last opened on GitHub: { at: ms since 1970, n: how many }
 const state = { sel: '', open: new Set(), ghostSel: null };
 const KEY = () => 'dfc-editor:' + V.key;
-function save() {
-  try { localStorage.setItem(KEY(), JSON.stringify({ commit: V.commit, ops, seq })); } catch (e) { storageOK = false; }
+function save() {   // nothing left to keep: forget the version too, so a later visit starts clean
+  if (!ops.length) sent = null;
+  try { ops.length ? localStorage.setItem(KEY(), JSON.stringify({ commit: V.commit, ops, seq, sent })) : localStorage.removeItem(KEY()); }
+  catch (e) { storageOK = false; }
 }
 function loadSaved() {
-  ops = []; seq = 0;
+  ops = []; seq = 0; sent = null;
   let s = null; try { s = JSON.parse(localStorage.getItem(KEY()) || 'null'); } catch (e) { storageOK = false; }
   if (!s) return [];
-  seq = s.seq || 0;
+  seq = s.seq || 0; sent = s.sent || null;
   const r = replay(s.ops || []);
   ops = r.kept;
   const notes = [];
-  if (s.commit !== V.commit) notes.push(`${vname(V)} has changed since you started (commit ${esc(s.commit)} then, ${esc(V.commit)} now). Your edits were replayed on the new version.`);
+  if (sent && ops.length) notes.push(`On ${esc(when(sent.at))} you opened ${sent.n === 1 ? 'your edit' : `${sent.n} edits`} on GitHub. ` +
+    `If you created the pull request, clear ${ops.length === 1 ? 'it' : 'them'} here so ${ops.length === 1 ? 'it isn\u2019t' : 'they aren\u2019t'} submitted twice. ` +
+    `<button class="btn" type="button" id="clear-sent">Clear my submitted edits</button> ` +
+    `If you didn't finish on GitHub, use <b>Review and submit</b> again.`);
+  if (s.commit !== V.commit && ops.length) notes.push(`${vname(V)} has changed since you started (commit ${esc(s.commit)} then, ${esc(V.commit)} now). Your edits were replayed on the new version.`);
+  if (s.commit !== V.commit || r.dropped.length) save();   // tell once: remember the new starting point
   return notes.concat(r.dropped.map(d => `Dropped an edit that no longer fits: ${esc(d.err)}`));
 }
 const who = { get() { try { return JSON.parse(localStorage.getItem('dfc-editor:who') || '{}'); } catch (e) { return {}; } },
@@ -409,6 +419,9 @@ function commit(newOps) {
   ops = r.kept; cur = r; save(); render();
   return null;
 }
+// clear every edit (after submitting them, or to start over)
+function clearAll() { state.sel = ''; uncommit(ops.slice()); sent = null; save(); }
+const when = ms => new Date(ms).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 // remove one edit; edits that depended on it go too
 function uncommit(list) {
   const drop = new Set([].concat(list));
@@ -465,7 +478,7 @@ function renderBar() {
   $('review').textContent = n ? `Review and submit (${n})` : 'Review and submit';
   $('review').disabled = !n;
   $('lede').innerHTML = `Editing ${esc(vname(V))}, from ${V.kind === 'release' ? `tag <code>${esc(V.ref)}</code>` : `branch <code>${esc(V.ref)}</code>`}, commit <code>${esc(V.commit)}</code>. ` +
-    `Your edits stay in this browser${storageOK ? '' : ' only until you close it (it is not keeping them, so download them before closing)'} until you submit them. ` +
+    (storageOK ? 'Your edits stay in this browser until you clear them. ' : 'This browser is not keeping your edits: download them before you close the page. ') +
     `Nothing changes in the classification until a maintainer accepts your pull request.` + (n ? ` <b>${n} edit${n > 1 ? 's' : ''}, a ${lvl} change.</b>` : '');
 }
 const LEVELS = ['patch', 'minor', 'major'];
@@ -688,7 +701,9 @@ $('review').onclick = () => {
     <ol class="steps"><li><b>Open on GitHub</b> shows the file in GitHub's “new file” page. Sign in if asked. You need write access to the repository; if GitHub offers to fork it instead, ask the maintainers for access.</li>
       <li>Click <b>Commit changes…</b>, then pick <i>Create a new branch for this commit and start a pull request</i> and click <b>Propose changes</b>.
         <span class="must">Don't pick <i>Commit directly to the ${esc(branchOf(V))} branch</i>. A file committed directly is not reviewed and not applied.</span></li>
-      <li>On the next page, <b>Create pull request</b>. A check comments on it within a minute or two, and the maintainers review it there.</li></ol>
+      <li>On the next page, <b>Create pull request</b>. A check comments on it within a minute or two, and the maintainers review it there.</li>
+      <li>Back here, <b>Clear my submitted edits</b>, so they aren't submitted twice.</li></ol>
+    <p class="sent" id="rv-sent" hidden></p>
     <div class="foot"><button class="btn danger" type="button" id="rv-clear">Discard all edits</button><span style="flex:1"></span>
       <button class="btn" type="button" id="rv-copy">Copy</button><button class="btn" type="button" id="rv-dl">Download</button>
       <button class="btn" type="button" data-close>Close</button><a class="btn primary" id="rv-gh" target="_blank" rel="noopener">Open on GitHub ↗</a></div>`);
@@ -701,10 +716,19 @@ $('review').onclick = () => {
   };
   const refresh = () => { who.set(meta()); $('rv-file').textContent = changeFile(meta()); $('rv-gh').href = ghLink().url; };
   $('rv-name').oninput = $('rv-about').oninput = refresh; refresh();
+  const showSent = () => {
+    const p = $('rv-sent'); p.hidden = !sent;
+    if (!sent) return;
+    p.innerHTML = `You opened ${sent.n === 1 ? 'this edit' : `${sent.n} edits`} on GitHub on ${esc(when(sent.at))}. ` +
+      `Once the pull request is created, clear ${ops.length === 1 ? 'it' : 'them'} here. <button class="btn primary" type="button" id="rv-done">Clear my submitted edits</button>`;
+    $('rv-done').onclick = () => { clearAll(); dlg.close(); $('notice').hidden = true; toast('Cleared. The pull request on GitHub has your edits.'); };
+  };
+  showSent();
   dlg.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { uncommit(cur.done[+b.dataset.rm].op); ops.length ? $('review').click() : dlg.close(); });
   $('rv-copy').onclick = () => navigator.clipboard?.writeText(changeFile(meta())).then(() => toast('Copied.'), () => toast('This browser would not copy; use Download.'));
   $('rv-dl').onclick = () => download(changeFile(meta()), fileName(meta().about));
   $('rv-gh').onclick = () => {
+    sent = { at: Date.now(), n: ops.length }; save(); showSent();
     if (!ghLink().upload) return;
     download(changeFile(meta()), fileName(meta().about));
     toast('The file is too long for a link, so it was downloaded: drag it onto the GitHub page that opened.');
@@ -712,7 +736,7 @@ $('review').onclick = () => {
   $('rv-clear').onclick = () => {   // asks once on the button itself
     const b = $('rv-clear');
     if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = `Discard ${ops.length > 1 ? `all ${ops.length} edits` : "your edit"}? Click again`; return; }
-    state.sel = ''; uncommit(ops.slice()); dlg.close();
+    clearAll(); dlg.close(); $('notice').hidden = true;
   };
 };
 function download(text, name) {
@@ -754,6 +778,8 @@ function useVersion(key) {
   const nb = $('notice'); nb.hidden = !notes.length && storageOK;
   nb.innerHTML = (storageOK ? '' : '<b>This browser is not keeping your edits.</b> Download them before you close the page.') +
     (notes.length ? `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>` : '');
+  const cs = $('clear-sent');
+  if (cs) cs.onclick = () => { clearAll(); nb.hidden = true; toast('Cleared. The pull request on GitHub has your edits.'); };
   state.open = new Set(); BASE.filter(t => t.active && !t.parent).forEach(t => state.open.add(t.id));
   const h = location.hash.slice(1).replace('-', ':');
   state.sel = cur.W.by.get(h)?.active ? h : '';
