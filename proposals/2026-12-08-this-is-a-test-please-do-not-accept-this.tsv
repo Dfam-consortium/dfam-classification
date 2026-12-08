@@ -1,0 +1,8 @@
+# Proposed changes to the Dfam classification, made with the editor page (prototype).
+# Base: 2.0.0 draft, branch 2.0.0, commit 5ca3b31
+# Proposed by: Robert Hubley
+# About: This is a test -- please do not accept this change.
+# Change level: patch
+# Applied with scripts/apply_proposal.py when the pull request is merged; docs/maintaining.md explains the workflow.
+change	action	term	label	proposal	rm_before	rm_after	status	sheet_rows	note	before	after
+P001	text	DFC:0000280	DIRS	definition			ready				Foobar
