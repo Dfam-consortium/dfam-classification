@@ -25,8 +25,10 @@ editor page (/edit/)
 1. A curator opens the editor page, picks the version to edit, and makes
    their edits. The page refuses anything the rules forbid, such as a
    deleted term, a duplicate RepeatMasker type/subtype, or a name that
-   clashes with a sibling. It keeps the edits in that browser until they
-   are submitted.
+   clashes with a sibling. It keeps the edits in that browser until the
+   curator clears them. After **Open on GitHub** it reminds them, there
+   and on later visits, to clear edits they have submitted, so the same
+   edits are not sent twice.
 2. **Review and submit** opens GitHub's "new file" page with a change file
    filled in under `proposals/`, on the branch the version came from:
    `main` for a release, the draft's own branch (such as `2.0.0`) for a
