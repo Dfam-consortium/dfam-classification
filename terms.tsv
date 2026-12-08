@@ -278,7 +278,7 @@ DFC:0000276	Nematis	DFC:0000270					true	false	PLE	Nematis	active			1.0.0
 DFC:0000277	Neptune	DFC:0000270					true	false	PLE	Neptune	active			1.0.0			
 DFC:0000278	Poseidon	DFC:0000270					true	false	PLE	Poseidon	active			1.0.0			
 DFC:0000279	Tyrosine_Recombinase_Elements	DFC:0000250					false	false			active			1.0.0			
-DFC:0000280	DIRS	DFC:0000279		Foobar			true	false	LTR	DIRS	active			1.0.0			
+DFC:0000280	DIRS	DFC:0000279					true	false	LTR	DIRS	active			1.0.0			
 DFC:0000281	Q	DFC:0000280		DIRS-Q subclass			true	false	LTR	DIRS-Q	active			1.0.0			
 DFC:0000282	Ngaro	DFC:0000279					true	false	LTR	Ngaro	active			1.0.0			
 DFC:0000283	Viper-group	DFC:0000279					false	false			active			1.0.0			

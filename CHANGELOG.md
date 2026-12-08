@@ -148,12 +148,6 @@ These groupings held no families. Their members now sit elsewhere.
 - Removed the 194 Repbase mappings, because Repbase merges into Dfam. The built `TEClasses.tsv` loses its `repbase_equiv` column.
 - Left the Wicker, Curcio-Derbyshire and Piegu mappings on the terms they were written for, retired terms included.
 
-### Proposal `2026-12-08-this-is-a-test-please-do-not-accept-this.tsv`
-
-Proposed by Robert Hubley. This is a test -- please do not accept this change.
-
-- Description of DFC:0000280 DIRS: “Foobar”
-
 ## 1.0.0
 
 The Dfam 4.0 classification in the new layout. We added, removed,
