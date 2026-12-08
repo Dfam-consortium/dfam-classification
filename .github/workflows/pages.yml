@@ -5,8 +5,9 @@ name: pages
 # so it is rebuilt whenever one of those may have moved:
 # - a push to main;
 # - after the validate, release or proposal-apply workflow (pull requests,
-#   release tags, accepted proposals);
-# - hourly, to pick up pushes to a draft branch with no pull request yet;
+#   pushes to a draft branch, release tags, accepted proposals);
+# - hourly, as a fallback (GitHub runs scheduled workflows late or skips
+#   them when busy, so don't count on it);
 # - by hand: Actions > pages > Run workflow, or `gh workflow run pages`.
 # These all run from main, which is the only branch the github-pages
 # environment lets deploy. An unchanged page is not redeployed.

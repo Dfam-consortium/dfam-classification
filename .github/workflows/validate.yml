@@ -1,9 +1,12 @@
 name: validate
 
+# Runs on every pull request and on pushes to main and to a version
+# branch such as 2.0.0 (a draft). The pages workflow runs after it, so a
+# push to a draft branch shows on the site within minutes.
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "[0-9]+.[0-9]+.[0-9]+"]
 
 jobs:
   validate:
