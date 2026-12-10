@@ -148,6 +148,16 @@ These groupings held no families. Their members now sit elsewhere.
 - Removed the 194 Repbase mappings, because Repbase merges into Dfam. The built `TEClasses.tsv` loses its `repbase_equiv` column.
 - Left the Wicker, Curcio-Derbyshire and Piegu mappings on the terms they were written for, retired terms included.
 
+### Proposal `2026-12-10-changes-requested-by-pio-sierra-issue-5.tsv`
+
+Proposed by Robert Hubley. Changes requested by Pio Sierra. issue #5.
+
+- DFC:0000280 DIRS: RepeatMasker type/subtype LTR/DIRS to YR/DIRS.
+- DFC:0000281 Q: RepeatMasker type/subtype LTR/DIRS-Q to YR/DIRS-Q.
+- DFC:0000282 Ngaro: RepeatMasker type/subtype LTR/Ngaro to YR/Ngaro.
+- DFC:0000284 TATE: RepeatMasker type/subtype DIRS/TATE to YR/TATE.
+- DFC:0000285 Viper: RepeatMasker type/subtype LTR/Viper to YR/Viper.
+
 ## 1.0.0
 
 The Dfam 4.0 classification in the new layout. We added, removed,

@@ -278,12 +278,12 @@ DFC:0000276	Nematis	DFC:0000270					true	false	PLE	Nematis	active			1.0.0
 DFC:0000277	Neptune	DFC:0000270					true	false	PLE	Neptune	active			1.0.0			
 DFC:0000278	Poseidon	DFC:0000270					true	false	PLE	Poseidon	active			1.0.0			
 DFC:0000279	Tyrosine_Recombinase_Elements	DFC:0000250					false	false			active			1.0.0			
-DFC:0000280	DIRS	DFC:0000279					true	false	LTR	DIRS	active			1.0.0			
-DFC:0000281	Q	DFC:0000280		DIRS-Q subclass			true	false	LTR	DIRS-Q	active			1.0.0			
-DFC:0000282	Ngaro	DFC:0000279					true	false	LTR	Ngaro	active			1.0.0			
+DFC:0000280	DIRS	DFC:0000279					true	false	YR	DIRS	active			1.0.0			
+DFC:0000281	Q	DFC:0000280		DIRS-Q subclass			true	false	YR	DIRS-Q	active			1.0.0			
+DFC:0000282	Ngaro	DFC:0000279					true	false	YR	Ngaro	active			1.0.0			
 DFC:0000283	Viper-group	DFC:0000279					false	false			active			1.0.0			
-DFC:0000284	TATE	DFC:0000283					true	false	DIRS	TATE	active			1.0.0			
-DFC:0000285	Viper	DFC:0000283					true	false	LTR	Viper	active			1.0.0			
+DFC:0000284	TATE	DFC:0000283					true	false	YR	TATE	active			1.0.0			
+DFC:0000285	Viper	DFC:0000283					true	false	YR	Viper	active			1.0.0			
 DFC:0000286	Unknown	DFC:0000004	A placeholder for unknown classes of interspersed repeats.				true	true	Unknown		active			1.0.0			
 DFC:0000287	Centromeric	DFC:0000286	Primarily or only found in centromeric regions.				true	false	Unknown	centromeric	obsolete	DFC:0000286		1.0.0	2.0.0	Interspersed_Repeat;Unknown;Centromeric	
 DFC:0000288	Low_Complexity		Stretches of sequence with unusually simple composition. I.e. AT rich sequence.				true	false	Low_complexity		active			1.0.0			
