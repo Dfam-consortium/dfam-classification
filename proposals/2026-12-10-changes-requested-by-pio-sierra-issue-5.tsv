@@ -1,0 +1,12 @@
+# Proposed changes to the Dfam classification, made with the editor page (prototype).
+# Base: 2.0.0 draft, branch 2.0.0, commit 5628978
+# Proposed by: Robert Hubley
+# About: Changes requested by Pio Sierra. issue #5
+# Change level: major
+# Applied with scripts/apply_proposal.py when the pull request is merged; docs/maintaining.md explains the workflow.
+change	action	term	label	proposal	rm_before	rm_after	status	sheet_rows	note	before	after
+P001	relabel	DFC:0000280	DIRS	rm LTR/DIRS -> YR/DIRS	LTR/DIRS	YR/DIRS	ready				
+P002	relabel	DFC:0000281	Q	rm LTR/DIRS-Q -> YR/DIRS-Q	LTR/DIRS-Q	YR/DIRS-Q	ready				
+P003	relabel	DFC:0000282	Ngaro	rm LTR/Ngaro -> YR/Ngaro	LTR/Ngaro	YR/Ngaro	ready				
+P004	relabel	DFC:0000284	TATE	rm DIRS/TATE -> YR/TATE	DIRS/TATE	YR/TATE	ready				
+P005	relabel	DFC:0000285	Viper	rm LTR/Viper -> YR/Viper	LTR/Viper	YR/Viper	ready				
