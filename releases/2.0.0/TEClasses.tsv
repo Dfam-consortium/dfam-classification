@@ -1,0 +1,290 @@
+id	full_name	title	description	hyperlink	count	repeatmasker_type	repeatmasker_subtype	wicker_equiv	curcio_derbyshire_equiv	piegu_equiv
+DFC:0000001	Accidental	Accidental/spontaneous integration events.								
+DFC:0000002	Accidental;Normally_Non-integrating_Virus	Virus families that are more likely the result of spontaneous integration rather than Retrotranposition.			30	Other	DNA_virus			
+DFC:0000003	Artifact	Elements often found in cloning vectors that may contaminate sequencing projects.			73	ARTEFACT				
+DFC:0000004	Interspersed_Repeat	A repetitive sequence with copies interspersed throughout an organisms genome.								
+DFC:0000011	Interspersed_Repeat;Transposable_Element	Families that are the direct result of transposition events.								
+DFC:0000012	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition	Elements that do not require an RNA intermediate in their transposition lifecycle.								
+DFC:0000013	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase									
+DFC:0000014	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Casposon	Archaeal and bacterial mobile elements at the origin of CRISPR-Cas immunity.	PMID 24884953, 26764427	https://www.ncbi.nlm.nih.gov/pubmed/?term=24884953		DNA	Casposons			
+DFC:0000015	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Maverick				19569	DNA	Maverick	D/M (Maverick)/M (Maverick)		
+DFC:0000016	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DNA_Polymerase;Maverick;Mavirus		Maverick-Mavirus			DNA	Maverick-Mavirus	D/M (Maverick)/M (Maverick)		
+DFC:0000017	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase	Circular ssDNA Intermediate.	Circular ssDNA Intermediate					D/H/H		
+DFC:0000302	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Replitron					DNA	Replitron			
+DFC:0000303	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle					DNA	RC-Helitron			
+DFC:0000019	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle;Helitron-1				122060	DNA	RC-Helitron1	D/H/H (Helitron)	Y2-transposons	
+DFC:0000020	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle;Helitron-2				122	DNA	RC-Helitron2	D/H/H (Helitron)	Y2-transposons	
+DFC:0000018	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;HUH_Transposase;Rolling_Circle;Helitron-2;Helentron				1	DNA	RC-Helentron			
+DFC:0000021	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase	DNA transposons with terminal inverted repeats ranging from 6 bp to many kb.	Autonomous elements have a DD(E/D) transposase. Most DNA transposons fall in this class. Some non-autonomous elements, hairpin		73482	DNA		D		
+DFC:0000022	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Academ	Academ superfamily of  DNA transposons.	Found in metazoans and fungi, autonomous Academ elements encode a ca 1.5 kb protein containing an XPG exonuclease domain, a Cys8 zinc finger, and a DDE transposase domain unlike those of others. Termini tend to be TAG…CTA and a 3 bp target site is duplicated.							
+DFC:0000023	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Academ;AcademX	First described family of Academ DNA transposon.			11829	DNA	AcademX	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Academ
+DFC:0000025	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Academ;AcademH	Family of Academ transposons described in rust fungi.			425	DNA	AcademH	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Academ
+DFC:0000026	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT	A group of DNA transposons with characteristic CACTA…TAGTG termini.								
+DFC:0000027	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC	CACTA (EnSpm), Mirage, Chapaev group with related DNA transposons.			48	DNA	CMC			
+DFC:0000028	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Chapaev-group	Superfamily including  Chapaev and Chapaev-3 elements.								
+DFC:0000029	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Chapaev-group;Chapaev	So-far animal-specific elements with a specific DDE transposase.			763	DNA	CMC-Chapaev	D/T (TIR)/C (CACTA)	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DFC:0000030	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Chapaev-group;Chapaev-3	So-far animal-specific elements with a specific DDE transposase.			7219	DNA	CMC-Chapaev-3	D/T (TIR)/C (CACTA)	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DFC:0000031	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;EnSpm				38711	DNA	CMC-EnSpm	D/T (TIR)/C (CACTA)	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DFC:0000032	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Mirage				16	DNA	CMC-Mirage	D/T (TIR)/C (CACTA)	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DFC:0000309	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;CMC;Plavaka					DNA	CMC-Plavaka			
+DFC:0000033	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;CMCT;Transib	Group of DNA transposons at the basis of our adaptive immune system.			8291	DNA	CMC-Transib	D/T (TIR)/R (Transib)	DDE-transposons	DDE-transposons/CutOPasI/CMC
+DFC:0000034	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Dada				1109	DNA	Dada	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Dada
+DFC:0000035	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Ginger				24	DNA	Ginger	D/T (TIR)	DDE-transposons	DDE-transposons
+DFC:0000036	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Ginger;Ginger-1		Ginger-1		334	DNA	Ginger-1	D/T (TIR)	DDE-transposons	DDE-transposons
+DFC:0000037	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Ginger;Ginger-2		Ginger-2		1231	DNA	Ginger-2	D/T (TIR)	DDE-transposons	DDE-transposons
+DFC:0000038	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;IS3EU				6410	DNA	IS3EU	D		DDE-transposons/CopOPasI/IS3
+DFC:0000039	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok				2781	DNA	Kolobok			
+DFC:0000040	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;Hydra-specific_Branch				5262	DNA	Kolobok-Hydra	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DFC:0000041	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;Kolobok-E				1162	DNA	Kolobok-E	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DFC:0000042	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;Kolobok-H				445	DNA	Kolobok-H	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DFC:0000043	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Kolobok;T2				12907	DNA	Kolobok-T2	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Kolobok
+DFC:0000044	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Merlin				7496	DNA	Merlin	D/T (TIR)/E (Merlin)	DDE-transposons	DDE-transposons/CutOPasI/IS1595-Merlin
+DFC:0000045	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like	Mutator-like Element aka MULE.	Mutator-like Element aka MULE		83	DNA	MULE	D/T (TIR)/M (Mutator)	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DFC:0000046	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;F				199	DNA	MULE-F	D/T (TIR)/M (Mutator)	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DFC:0000047	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;MuDR				25704	DNA	MULE-MuDR	D/T (TIR)/M (Mutator)	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DFC:0000048	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;NOF				2318	DNA	MULE-NOF	D/T (TIR)/M (Mutator)	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DFC:0000049	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Mutator-like;Ricksha		Ricksha subclass		25	DNA	MULE-Ricksha	D/T (TIR)/M (Mutator)	DDE-transposons	DDE-transposons/CutOPasI/IS256/MuDR/Mutator/Rehavkus
+DFC:0000050	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Novosib				76	DNA	Novosib	D		
+DFC:0000051	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger				113	DNA	PIF			
+DFC:0000052	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;HarbS				147	DNA	PIF-HarbS	D/T (TIR)/H (PIF-Harbinger)	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DFC:0000053	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;Harbinger				70363	DNA	PIF-Harbinger	D/T (TIR)/H (PIF-Harbinger)	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DFC:0000307	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;ISL2EU-group									
+DFC:0000054	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;ISL2EU-group;ISL2EU				5050	DNA	PIF-ISL2EU	D/T (TIR)/H (PIF-Harbinger)	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DFC:0000055	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PIF-Harbinger;ISL2EU-group;Spy				2927	DNA	PIF-Spy	D/T (TIR)/H (PIF-Harbinger)	DDE-transposons	DDE-transposons/CutOPasI/IS5/PIF/Harbinger
+DFC:0000056	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;P_Element				11743	DNA	P	D/T (TIR)/P	DDE-transposons	DDE-transposons/CutOPasI/P (?)
+DFC:0000057	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;P_Element;Fungi-specific_Branch				163	DNA	P-Fungi	D/T (TIR)/P	DDE-transposons	DDE-transposons/CutOPasI/P (?)
+DFC:0000058	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group									
+DFC:0000059	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group;PiggyBac				23714	DNA	PiggyBac	D/T (TIR)/B (PiggyBac)	DDE-transposons	DDE-transposons/CutOPasI/ISI380/PiggyBac
+DFC:0000060	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group;PiggyBac-A				5	DNA	PiggyBac-A	D/T (TIR)/B (PiggyBac)	DDE-transposons	DDE-transposons/CutOPasI/ISI380/PiggyBac
+DFC:0000061	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;PiggyBac-group;PiggyBac-X				86	DNA	PiggyBac-X	D/T (TIR)/B (PiggyBac)	DDE-transposons	DDE-transposons/CutOPasI/ISI380/PiggyBac
+DFC:0000062	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola									
+DFC:0000063	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola;Sola-1				5447	DNA	Sola-1	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Sola
+DFC:0000064	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola;Sola-2				5307	DNA	Sola-2	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Sola
+DFC:0000065	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Sola;Sola-3				976	DNA	Sola-3	D/T (TIR)	DDE-transposons	DDE-transposons/CutOPasI/Sola
+DFC:0000066	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner				2714	DNA	TcMar	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000067	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Ant1	A group of DNA transposons so far limited to fungi.			1088	DNA	TcMar-Ant1	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000068	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Cweed				25	DNA	TcMar-Cweed	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000069	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Gizmo				16	DNA	TcMar-Gizmo	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000070	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;IS885		TcMar-IS885		5	DNA	TcMar-IS885	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000071	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;ISRm11				7214	DNA	TcMar-ISRm11	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000072	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Mariner				40474	DNA	TcMar-Mariner	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000073	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Mogwai				2	DNA	TcMar-Mogwai	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000074	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Sagan				1085	DNA	TcMar-Sagan	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000075	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Stowaway				1941	DNA	TcMar-Stowaway	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000076	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc1				128429	DNA	TcMar-Tc1	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000077	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group	Containing the sister clades of Tc2, Pogo, Fot1, and Tigger DNA transposons.								
+DFC:0000078	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Fot1				10853	DNA	TcMar-Fot1	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000079	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Pogo				5210	DNA	TcMar-Pogo	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000080	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Tc2				10634	DNA	TcMar-Tc2	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000081	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc2-group;Tigger	So far animal-specific mariner-like elements with the mammalian Tigger1 as type specimen.			28741	DNA	TcMar-Tigger	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000082	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;Tc4				4778	DNA	TcMar-Tc4	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000083	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Tc1-Mariner;m44				3699	DNA	TcMar-m44	D/T (TIR)/T (Tc1-Mariner)	DDE-transposons	DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000084	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Zator				4755	DNA	Zator	D		DDE-transposons/CutOPasI/ITM (IS630/Tc1/Mariner)/Zator
+DFC:0000085	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;Zisupton				6888	DNA	Zisupton	D		Zisupton
+DFC:0000086	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT	hobo Activator Tam3 Elements.	hobo Activator Tam3 Elements		18840	DNA	hAT	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000087	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Activator	A large class in plants and animals named after the maize element.			105463	DNA	hAT-Ac	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000088	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Blackjack	A group of hAT transposons possibly closest to Charlie elements.			16482	DNA	hAT-Blackjack	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000089	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Charlie	Mostly animal-specific hAT transposons with the mammalian Charlie1 as type specimen.			77835	DNA	hAT-Charlie	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000090	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Pegasus				496	DNA	hAT-Pegasus	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000091	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Restless				1033	DNA	hAT-Restless	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000092	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Tag1				7019	DNA	hAT-Tag1	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000093	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;Tip100	Widespread class of hAT elements, including the Arthur and Zaphod elements in ancient mammals.			65288	DNA	hAT-Tip100	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000094	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT1				118	DNA	hAT-hAT1	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000095	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT19				5081	DNA	hAT-hAT19	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000096	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT5				5585	DNA	hAT-hAT5	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000097	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hAT6				1281	DNA	hAT-hAT6	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000098	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hATm				4862	DNA	hAT-hATm	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000099	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hATw				253	DNA	hAT-hATw	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000100	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hATx				2428	DNA	hAT-hATx	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000101	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;hAT;hobo				1671	DNA	hAT-hobo	D/T (TIR)/A (hAT)	DDE-transposons	DDE-transposons/CutOPasI/hAT
+DFC:0000304	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;DDE_Transposase;IS481EU					DNA	IS481EU			
+DFC:0000102	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase									
+DFC:0000103	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton				966	DNA	Crypton	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000104	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-A				4885	DNA	Crypton-A	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000105	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-C				91	DNA	Crypton-C	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000106	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-F				315	DNA	Crypton-F	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000107	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-H				501	DNA	Crypton-H	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000108	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-I				4092	DNA	Crypton-I	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000109	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-R				6	DNA	Crypton-R	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000110	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-S				194	DNA	Crypton-S	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000111	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-V				2733	DNA	Crypton-V	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000112	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Tyrosine_Recombinase;Crypton;Crypton-X				7	DNA	Crypton-X	D/Y (Crypton)/C (Crypton)	Y1-transposons	
+DFC:0000313	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Serine_Recombinase									
+DFC:0000314	Interspersed_Repeat;Transposable_Element;Class_II_DNA_Transposition;Serine_Recombinase;IS607EU					DNA	IS607EU			
+DFC:0000113	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition	Elements that require an RNA intermediate in their transposition lifecycle.								
+DFC:0000114	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE	Long Interspersed Nuclear Element.		https://en.wikipedia.org/wiki/Long_interspersed_nuclear_element	4959	LINE		R/I (LINE)	TP-retrotransposons	
+DFC:0000116	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Ambal	A group of LINE  so far specific to Diatoms.			38	LINE	Ambal	R/I (LINE)	TP-retrotransposons	
+DFC:0000117	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;CRE				5877	LINE	CRE	R/I (LINE)	TP-retrotransposons	
+DFC:0000120	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Odin				19	LINE	Odin	R/I (LINE)	TP-retrotransposons	
+DFC:0000123	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1	Containing the sister classes of Proto-1, L1-like, R2-like, and R4-like LINE elements.								
+DFC:0000127	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;L1	A large group of LINE elements with mammalian LINE-1 (L1) as type specimen.			102617	LINE	L1	R/I (LINE)/L (L1)	TP-retrotransposons	
+DFC:0000128	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;Tx1				13997	LINE	L1-Tx1	R/I (LINE)/L (L1)	TP-retrotransposons	
+DFC:0000131	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;R2-group	Containing the sister clades of R2, Hero and NeSL LINEs.								
+DFC:0000133	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;R2-group;NeSL				1016	LINE	R2-NeSL	R/I (LINE)	TP-retrotransposons	
+DFC:0000134	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-1;R2-group;R2				1506	LINE	R2	R/I (LINE)	TP-retrotransposons	
+DFC:0000130	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Proto-1				15	LINE	Proto1	R/I (LINE)	TP-retrotransposons	
+DFC:0000132	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Hero				2449	LINE	Hero	R/I (LINE)	TP-retrotransposons	
+DFC:0000139	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2	Containing the sister classes of Proto-2, R1-like, and RTE-like LINE elements.								
+DFC:0000136	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;Deceiver				38	LINE	Deceiver	R/I (LINE)	TP-retrotransposons	
+DFC:0000137	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;Dong-R4				8745	LINE	Dong-R4	R/I (LINE)	TP-retrotransposons	
+DFC:0000138	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RandI				140	LINE	RandI	R/I (LINE)	TP-retrotransposons	
+DFC:0000156	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RTE-like				3319	LINE	RTE	R/I (LINE)	TP-retrotransposons	
+DFC:0000159	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RTE-like;BovB	A subgoup of RTE elements with the bovine BovB as the type specimen.			67189	LINE	RTE-BovB	R/I (LINE)/T (RTE)	TP-retrotransposons	
+DFC:0000161	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-2;RTE-like;RTEX				16335	LINE	RTEX	R/I (LINE)/T (RTE)	TP-retrotransposons	
+DFC:0000140	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Proto-2				8069	LINE	Proto2	R/I (LINE)	TP-retrotransposons	
+DFC:0000305	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3									
+DFC:0000142	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;CR1-group	Containing the sister classes of CR1, L2 and Rex-Babar LINEs.								
+DFC:0000143	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;CR1-group;CR1	A large group of LINE elements with Chicken Repeat 1 (CR1) as type specimen.			117996	LINE	CR1	R/I (LINE)	TP-retrotransposons	
+DFC:0000146	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;CR1-group;L2	A large group of LINE elements with mammalian LINE-2 (L2) as type specimen.			168277	LINE	L2	R/I (LINE)	TP-retrotransposons	
+DFC:0000147	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;Rex-Babar				34124	LINE	Rex-Babar	R/I (LINE)	TP-retrotransposons	
+DFC:0000148	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;R1-group	Containing the I, Jockey, LOA and R1 LINEs.								
+DFC:0000153	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;R1-group;LOA				22307	LINE	R1-LOA	R/I (LINE)	TP-retrotransposons	
+DFC:0000154	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;R1-group;R1				30472	LINE	R1	R/I (LINE)	TP-retrotransposons	
+DFC:0000149	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;I-group	Containing the sister classes of I and Jockey LINE elements.								
+DFC:0000150	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;I-group;I				23653	LINE	I	R/I (LINE)/I	TP-retrotransposons	
+DFC:0000151	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;I-group;Jockey				31031	LINE	I-Jockey	R/I (LINE)/J (Jockey)	TP-retrotransposons	
+DFC:0000155	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE;Group-3;Tad1				5192	LINE	Tad1	R/I (LINE)	TP-retrotransposons	
+DFC:0000162	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon									
+DFC:0000163	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter				2203	Retroposon		R		
+DFC:0000164	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;I-derived	Nonautonomous retroposons derived from I-type LINEs.				Retroposon	I-derived	R/S (SINE)		
+DFC:0000165	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L1-dependent	A retroposon mobilized by an L1-type LINE.			668	Retroposon	L1-dep	R		
+DFC:0000166	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L1-dependent;SVA				72	Retroposon	SVA	R		
+DFC:0000167	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L1-derived	Nonautonomous retroposons derived from L1-type LINEs.			85	Retroposon	L1-derived	R/S (SINE)		
+DFC:0000168	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;L2-derived	Nonautonomous retroposons derived from L2-type LINEs.			32	Retroposon	L2-derived	R/S (SINE)		
+DFC:0000169	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;R4-derived	Nonautonomous retroposons derived from R4-type LINEs.				Retroposon	R4-derived	R/S (SINE)		
+DFC:0000170	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;Lacking_Small_RNA_pol_III_Promoter;RTE-derived	Nonautonomous retroposons derived from RTE-type LINEs.			88	Retroposon	RTE-derived	R		
+DFC:0000171	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE	Short LINE-dependent retroposons with an internal (usually pol III) promoter.	The median length of described SINEs is ca. 250 bp ±130 bp SD. The canonical SINE has a tRNA 5' end with the internal promoter, a core of unknown function shared with multiple other SINE families, a 3' end identical to that of the LINE responsible for its mobility, and a simple repeat tail. A few SINEs have a LINE-derived internal pol II promoter, and many lack either or both the core and LINE-derived regions.	https://en.wikipedia.org/wiki/Retrotransposon#SINEs	8191	SINE		R/S (SINE)		
+DFC:0000172	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter	SINEs with an internal promoter derived from 5S RNA.			1085	SINE	5S	R/S (SINE)/S (5S)		
+DFC:0000173	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Deu-core	Animal-wide conserved SINE central region, with the core of the ancient AmnSINE1 as type specimen.								
+DFC:0000174	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Deu-core;L2-end	SINE with a 3' end derived from a L2-type LINE.			2879	SINE	5S-Deu-L2	R/S (SINE)/S (5S)		
+DFC:0000175	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Deu-core;Unknown_LINE-dependent				2377	SINE	5S-Deu	R/S (SINE)/S (5S)		
+DFC:0000176	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;MIR-core	SINE with a conserved central core region originally described for MIR.								
+DFC:0000177	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;MIR-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			50	SINE	5S-Core-RTE	R/S (SINE)/S (5S)		
+DFC:0000178	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;No_or_Unknown_Core	SINEs lacking a central region or with central region yet unrelated to that of other SINEs.								
+DFC:0000179	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;No_or_Unknown_Core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			46	SINE	5S-RTE			
+DFC:0000180	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Sauria-core	Conserved central region so far limited to squamate SINEs.								
+DFC:0000181	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;5S-RNA_Promoter;Sauria-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			5	SINE	5S-Sauria-RTE	R/S (SINE)/S (5S)		
+DFC:0000182	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;7SL-RNA_Promoter	SINEs with an internal promoter derived from 7SL RNA.			78	SINE	7SL	R/S (SINE)/L (7SL)		
+DFC:0000183	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;7SL-RNA_Promoter;No-core	SINEs lacking a central region.								
+DFC:0000184	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;7SL-RNA_Promoter;No-core;L1-dependent	A retroposon mobilized by an L1-type LINE.								
+DFC:0000185	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;7SL-RNA_Promoter;No-core;L1-dependent;Alu	A SINE family specific to primates and rodents.			7047	SINE	Alu	R/S (SINE)/L (7SL)		
+DFC:0000186	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;U-RNA_Promoter	SINEs with an internal promoter derived from a spliceosomal U-RNA.								
+DFC:0000187	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;U-RNA_Promoter;No_or_Unknown_Core	SINEs lacking a central region or with central region yet unrelated to that of other SINEs.								
+DFC:0000188	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;U-RNA_Promoter;No_or_Unknown_Core;L1-dependent				29	SINE	U-L1			
+DFC:0000189	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;U-RNA_Promoter;No_or_Unknown_Core;Unknown_LINE-dependent				816	SINE	U	R/S (SINE)		
+DFC:0000190	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter									
+DFC:0000191	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;Ceph-core	Containing a SINE core originally discovered in Cephalopod SINEs.								
+DFC:0000192	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;Ceph-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			2	SINE	Ceph	R/S (SINE)		
+DFC:0000193	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;MIR-core	SINE with a conserved central core region originally described for MIR.								
+DFC:0000194	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;MIR-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.				SINE	Core-RTE	R/S (SINE)		
+DFC:0000195	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;Unknown_Promoter;MIR-core;Unknown_LINE-dependent					SINE	Core	R/S (SINE)		
+DFC:0000196	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter	SINEs with an internal promoter derived from a tRNA.								
+DFC:0000197	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Ceph-core	Containing a SINE core originally discovered in Cephalopod SINEs.								
+DFC:0000198	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Ceph-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			15	SINE	tRNA-Ceph-RTE	R/S (SINE)/T (tRNA)		
+DFC:0000199	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Ceph-core;Unknown_LINE-dependent				2	SINE	tRNA-Ceph	R/S (SINE)/T (tRNA)		
+DFC:0000200	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core	Animal-wide conserved SINE central region, with the core of the ancient AmnSINE1 as type specimen.								
+DFC:0000201	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;CR1-end	SINE with a 3' end derived from a CR1-type LINE.			107	SINE	tRNA-Deu-CR1	R/S (SINE)/T (tRNA)		
+DFC:0000202	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;I-end	SINE with a 3' end derived from a I-type LINE.			142	SINE	tRNA-Deu-I			
+DFC:0000203	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;L2-end	SINE with a 3' end derived from a L2-type LINE.			695	SINE	tRNA-Deu-L2	R/S (SINE)/T (tRNA)		
+DFC:0000204	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			446	SINE	tRNA-Deu-RTE			
+DFC:0000205	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Deu-core;Unknown_LINE-dependent				1519	SINE	tRNA-Deu	R/S (SINE)/T (tRNA)		
+DFC:0000206	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core	SINE with a conserved central core region originally described for MIR.								
+DFC:0000207	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;L2-end	SINE with a 3' end derived from a L2-type LINE.			18612	SINE	MIR	R/S (SINE)		
+DFC:0000208	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;Mermaid					SINE	tRNA-Mermaid	R/S (SINE)/T (tRNA)		
+DFC:0000209	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			871	SINE	tRNA-Core-RTE	R/S (SINE)/T (tRNA)		
+DFC:0000210	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;MIR-core;Unknown_LINE-dependent				1261	SINE	tRNA-Core	R/S (SINE)/T (tRNA)		
+DFC:0000211	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Meta-core	Animal-wide conserved SINE central region.		https://www.ncbi.nlm.nih.gov/pubmed/?term=26872770						
+DFC:0000212	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Meta-core;Unknown_LINE-dependent				1529	SINE	tRNA-Meta	R/S (SINE)/T (tRNA)		
+DFC:0000213	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No-core	SINEs lacking a central region.								
+DFC:0000214	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No-core;L1-dependent	A retroposon mobilized by an L1-type LINE.			3457	SINE	ID	R/S (SINE)		
+DFC:0000215	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No-core;L1-dependent;B2	A rodent specific SINE family.			1257	SINE	B2	R/S (SINE)/L (7SL)		
+DFC:0000216	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core	SINEs lacking a central region or with central region yet unrelated to that of other SINEs.								
+DFC:0000217	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;BovB-end	SINE with a 3' end derived from a BovB-type LINE.			66	SINE	RTE-BovB	R/S (SINE)		
+DFC:0000218	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;CR1-end	SINE with a 3' end derived from a CR1-type LINE.			755	SINE	tRNA-CR1	R/S (SINE)/T (tRNA)		
+DFC:0000219	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;I-end	SINE with a 3' end derived from a I-type LINE.			165	SINE	tRNA-I	R/S (SINE)/T (tRNA)		
+DFC:0000220	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Jockey-end				4	SINE	tRNA-Jockey	R/S (SINE)/T (tRNA)		
+DFC:0000221	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;L1-dependent	A retroposon mobilized by an L1-type LINE.			695	SINE	tRNA-L1	R/S (SINE)/T (tRNA)		
+DFC:0000222	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;L2-end	SINE with a 3' end derived from a L2-type LINE.			1097	SINE	tRNA-L2	R/S (SINE)/T (tRNA)		
+DFC:0000223	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;R1-end	SINE with a 3' end derived from an R1-type LINE.			5	SINE	R1	R/S (SINE)		
+DFC:0000224	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;R2-end	SINE with a 3' end derived from an R2-type LINE.			13	SINE	tRNA-R2	R/S (SINE)/T (tRNA)		
+DFC:0000225	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			5317	SINE	tRNA-RTE	R/S (SINE)/T (tRNA)		
+DFC:0000226	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Rex-end	SINE with a 3' end derived from an Rex-type LINE.			15	SINE	tRNA-Rex	R/S (SINE)/T (tRNA)		
+DFC:0000227	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Tad1-end	SINE with a 3' end derived from a Tad1-type LINE.				SINE	tRNA-Tad1	R/S (SINE)/T (tRNA)		
+DFC:0000228	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;No_or_Unknown_Core;Unknown_LINE-dependent				21238	SINE	tRNA	R/S (SINE)/T (tRNA)		
+DFC:0000229	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core	Conserved central region so far limited to squamate SINEs.								
+DFC:0000230	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core;L2-end	SINE with a 3' end derived from a L2-type LINE.			140	SINE	tRNA-Sauria-L2	R/S (SINE)/T (tRNA)		
+DFC:0000231	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core;RTE-end	SINE with a 3' end derived from an RTE-type LINE.			414	SINE	tRNA-Sauria-RTE	R/S (SINE)/T (tRNA)		
+DFC:0000232	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;Sauria-core;Unknown_LINE-dependent				80	SINE	tRNA-Sauria	R/S (SINE)/T (tRNA)		
+DFC:0000233	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core									
+DFC:0000234	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;CR1-end	SINE with a 3' end derived from a CR1-type LINE.			182	SINE	tRNA-V-CR1	R/S (SINE)/T (tRNA)		
+DFC:0000235	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;L2-end				11	SINE	tRNA-V-L2	R/S (SINE)/T (tRNA)		
+DFC:0000236	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;RTE-end		RTE-end		114	SINE	tRNA-V-RTE	R/S (SINE)/T (tRNA)		
+DFC:0000237	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V-core;Unknown_LINE-dependent				609	SINE	tRNA-V	R/S (SINE)/T (tRNA)		
+DFC:0000238	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V_and_MIR-core									
+DFC:0000239	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_Promoter;V_and_MIR-core;L2-end	SINE with a 3' end derived from a L2-type LINE.			28	SINE	tRNA-V-Core-L2	R/S (SINE)/T (tRNA)		
+DFC:0000240	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_5S_RNA	SINEs retaining fragment of both a tRNA and 5S RNA; promoter can come from either.								
+DFC:0000241	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_5S_RNA;No_or_Unknown_Core	SINEs lacking a central region or with central region yet unrelated to that of other SINEs.								
+DFC:0000242	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_5S_RNA;No_or_Unknown_Core;Unknown_LINE-dependent					SINE	tRNA-5S			
+DFC:0000243	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA	SINEs retaining fragment of both a tRNA and 7SL RNA; promoter can come from either.								
+DFC:0000244	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA;No-core	SINEs lacking a central region.								
+DFC:0000245	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA;No-core;L1-dependent	A retroposon mobilized by an L1-type LINE.			812	SINE	B4	R/S (SINE)/L (7SL)?		
+DFC:0000246	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA;No_or_Unknown_Core	SINEs lacking a central region or with central region yet unrelated to that of other SINEs.								
+DFC:0000247	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;SINE;tRNA_and_7SL_RNA;No_or_Unknown_Core;Unknown_LINE-dependent					SINE	tRNA-7SL	R/S (SINE)/T (tRNA)		
+DFC:0000248	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;snoRNA				18	Retroposon	sno			
+DFC:0000249	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;LINE-dependent_Retroposon;snoRNA;L1-derived				5	Retroposon	sno-L1			
+DFC:0000250	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon									
+DFC:0000251	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element				10042	LTR		R/L (LTR)		
+DFC:0000252	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Bel-Pao	The third large group of LTR elements besides Gypsy/ERV and Copia.			42355	LTR	Pao	R/L (LTR)/B (Bel-Pao)		
+DFC:0000253	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV									
+DFC:0000254	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Gypsy				212498	LTR	Gypsy	R/L (LTR)/G (Gypsy)		
+DFC:0000256	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Caulimoviridae	Plant and insect DNA reverse-transcribing viruses lacking a provirus state in their cycle.			1942	LTR	Caulimovirus	R/L (LTR)/R (Retrovirus) ??		
+DFC:0000257	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae				254			R/L (LTR)		
+DFC:0000258	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae				1522	LTR	ERV	R/L (LTR)/E (ERV)		
+DFC:0000259	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV1	Exogenous representatives are called Gamma- and Epsilonretroviruses.			72357	LTR	ERV1	R/L (LTR)/E (ERV)		
+DFC:0000260	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV1;SINE-like				4	SINE	ERV1			
+DFC:0000261	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group	Most endogenous retroviruses not incldued in class I.								
+DFC:0000262	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV2	Exogenous representatives are called Alpha-, Beta- and Delta-viruses.			30446	LTR	ERVK	R/L (LTR)/E (ERV)		
+DFC:0000263	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV3	Class 3 endogenous retroviruses with HERVL as type specimen.			51076	LTR	ERVL			
+DFC:0000264	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV3;MaLR	Mammalian-specific non-autonomous LTR elements dependent on class 3 (ERVL) ERVs .			19135	LTR	ERVL-MaLR	R/L (LTR)/E (ERV)		
+DFC:0000265	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;ERV4	A so far non-avian reptile specific class of ERVs.		https://www.ncbi.nlm.nih.gov/pubmed/?term=25499090	1559	LTR	ERV4	R/L (LTR)/E (ERV)		
+DFC:0000266	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Orthoretrovirinae;ERV2-group;Lenti				3	LTR	ERV-Lenti	R/L (LTR)/E (ERV)		
+DFC:0000267	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Spumaretrovirinae				97	LTR	ERV-Foamy	R/L (LTR)/E (ERV)		
+DFC:0000310	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group									
+DFC:0000311	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group;Lodin					LTR	Lodin			
+DFC:0000312	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Gypsy-ERV;Retroviridae;Lo-group;Lokiretrovirus					LTR	Loki			
+DFC:0000269	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Ty1-Copia				65990	LTR	Copia	R/L (LTR)/C (Copia)		
+DFC:0000308	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Long_Terminal_Repeat_Element;Troyka					LTR	Troyka			
+DFC:0000279	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements									
+DFC:0000280	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;DIRS				18816	YR	DIRS	R/Y (DIRS)/D (DIRS)	Y-retrotransposons	
+DFC:0000281	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;DIRS;Q		DIRS-Q subclass		3	YR	DIRS-Q	R/Y (DIRS)/D (DIRS)	Y-retrotransposons	
+DFC:0000282	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Ngaro				11591	YR	Ngaro	R/Y (DIRS)/N (Ngaro)	Y-retrotransposons	
+DFC:0000283	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Viper-group									
+DFC:0000284	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Viper-group;TATE				14	YR	TATE			
+DFC:0000285	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;Tyrosine_Recombinase_Elements;Viper-group;Viper				81	YR	Viper	R/Y (DIRS)/V (Viper)	Y-retrotransposons	
+DFC:0000306	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Retrotransposon;HEART					HEART				
+DFC:0000270	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements				37599	PLE		R/P (PLE)/P (Penelope)	TP-retrotransposons	
+DFC:0000271	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Athena					PLE	Athena			
+DFC:0000273	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Coprina					PLE	Coprina			
+DFC:0000274	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Hydra				388	PLE	Hydra			
+DFC:0000275	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Naiad				466	PLE	Naiad			
+DFC:0000276	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Nematis					PLE	Nematis			
+DFC:0000277	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Neptune					PLE	Neptune			
+DFC:0000278	Interspersed_Repeat;Transposable_Element;Class_I_Retrotransposition;Penelope-like_Elements;Poseidon					PLE	Poseidon			
+DFC:0000286	Interspersed_Repeat;Unknown	A placeholder for unknown classes of interspersed repeats.			5143116	Unknown				
+DFC:0000300	Interspersed_Repeat;Multicopy_RNA_Gene					RNA				
+DFC:0000007	Interspersed_Repeat;Multicopy_RNA_Gene;rRNA	Copies of a ribosomal RNA (rRNA) gene or pseudogene.			5284	rRNA				
+DFC:0000008	Interspersed_Repeat;Multicopy_RNA_Gene;scRNA				75	scRNA				
+DFC:0000009	Interspersed_Repeat;Multicopy_RNA_Gene;snRNA	Copies of a small nuclear RNA (snRNA) gene or pseudogene.	Small nuclear RNAs include 7SK RNA and the U1 to U13. They are dependent on external promoters and are theferore much less frequently involved in the creation of a SINE		2555	snRNA				
+DFC:0000010	Interspersed_Repeat;Multicopy_RNA_Gene;tRNA	Copies of a transfer RNA (tRNA) gene or pseudogene.	In mammals,  tRNAs copies can occur in relatively large numbers (up to a thousand copies) The boundary between a large number of accidentally retroposed or otherwise duplicated (pseudo)genes and a low copy number SINE (selected on its ability to propagate) is nebulous		8861	tRNA				
+DFC:0000301	Interspersed_Repeat;Multicopy_RNA_Gene;snoRNA					snoRNA				
+DFC:0000288	Low_Complexity	Stretches of sequence with unusually simple composition. I.e. AT rich sequence.				Low_complexity				
+DFC:0000290	Segmental_Duplication	Long segments of DNA with near-identical sequence.			12	Segmental				
+DFC:0000291	Tandem_Repeat	Repeated stretches of one or more nucleotides directly adjacent to each other.		https://en.wikipedia.org/wiki/Tandem_repeat						
+DFC:0000292	Tandem_Repeat;Satellite	Medium to long pattern tandem repeats found in long runs.		https://en.wikipedia.org/wiki/Satellite_DNA	20391	Satellite				
+DFC:0000293	Tandem_Repeat;Satellite;Acromeric	Satellites occurring specifically in the short arm of acromeric chromosomes.			9	Satellite	acromeric			
+DFC:0000294	Tandem_Repeat;Satellite;Centromeric	Primarily or only found in centromeric regions.			313	Satellite	centromeric			
+DFC:0000295	Tandem_Repeat;Satellite;Macro				14	Satellite	macro			
+DFC:0000296	Tandem_Repeat;Satellite;Subtelomeric				40	Satellite	subtelomeric			
+DFC:0000297	Tandem_Repeat;Satellite;W-chromosomal				70	Satellite	W-chromosome			
+DFC:0000298	Tandem_Repeat;Satellite;Y-chromosomal				41	Satellite	Y-chromosome			
+DFC:0000299	Tandem_Repeat;Simple	Short pattern tandem repeats found in short runs.			9580	Simple_repeat				
